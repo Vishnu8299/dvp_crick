@@ -137,7 +137,11 @@ button {
 }
 
 /* ---------- Typography ---------- */
-h1, h2, h3, h4, .display-font {
+h1,
+h2,
+h3,
+h4,
+.display-font {
   font-family: var(--font-display);
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -720,8 +724,13 @@ h1, h2, h3, h4, .display-font {
   border-color: var(--amber);
 }
 
-.slider-nav.prev { left: 12px; }
-.slider-nav.next { right: 12px; }
+.slider-nav.prev {
+  left: 12px;
+}
+
+.slider-nav.next {
+  right: 12px;
+}
 
 .gallery-counter {
   position: absolute;
@@ -1850,6 +1859,7 @@ h1, h2, h3, h4, .display-font {
 }
 
 @media (max-width: 780px) {
+
   .reg-info-strip,
   .form-grid,
   .members-grid {

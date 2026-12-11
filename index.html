@@ -1,3227 +1,733 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <meta name="description" content="DVP Cricket Tournament 2026 - The most exciting village cricket tournament">
-  <meta name="theme-color" content="#00e0ff">
-  <link rel="icon" type="image/png" href="assets/img/dvp.jpg"/>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"></noscript>
-  <title>DVP Cricket Tournament 2026</title>
-
-  <!-- Enhanced SEO Meta Tags -->
-  <meta name="keywords" content="cricket tournament, DVP cricket, T10 cricket, village cricket">
-  <meta property="og:title" content="DVP Cricket Tournament 2026">
-  <meta property="og:description" content="The most exciting village cricket tournament">
-  <meta property="og:image" content="assets/img/dvp.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <style>
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-    @keyframes pulse {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-      100% { transform: scale(1); }
-    }
-    /* ---------- General Styles ---------- */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
-    }
-
-    body {
-      color: white;
-      overflow-x: hidden;
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      background-image: url('assets/img/ground.png');
-      background-size: cover;
-    }
-
-    /* ---------- Header Section ---------- */
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 15px 60px;
-      background: rgba(0, 0, 0, 0.4);
-      backdrop-filter: blur(10px);
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 1000;
-      animation: slideDown 1s ease-in-out;
-    }
-
-    header img {
-      height: 60px;
-      width: 60px;
-      border-radius: 50%;
-      margin-right: 15px;
-    }
-
-    .logo-section {
-      display: flex;
-      align-items: center;
-    }
-
-    .logo-section h1 {
-      font-size: 26px;
-      color: #00e0ff;
-      text-shadow: 0px 0px 10px #00e0ff;
-      animation: glow 2s infinite alternate;
-    }
-
-    /* ---------- Navbar ---------- */
-    nav ul {
-      display: flex;
-      list-style: none;
-    }
-
-    nav ul li {
-      margin: 0 20px;
-    }
-
-    nav ul li a {
-      text-decoration: none;
-      color: white;
-      font-weight: 500;
-      transition: 0.3s;
-      position: relative;
-    }
-
-    nav ul li a::after {
-      content: "";
-      position: absolute;
-      width: 0%;
-      height: 2px;
-      left: 0;
-      bottom: -4px;
-      background-color: #00e0ff;
-      transition: 0.3s;
-    }
-
-    nav ul li a:hover::after {
-      width: 100%;
-    }
-
-    /* ---------- Intro Section ---------- */
-    .intro {
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      flex-direction: column;
-      padding: 100px 20px;
-      animation: fadeIn 1.5s ease-in-out;
-    }
-
-    .intro h2 {
-      font-size: 48px;
-      color: #00e0ff;
-      margin-bottom: 15px;
-      animation: slideUp 1.2s ease-in-out;
-    }
-
-    .intro p {
-      font-size: 20px;
-      max-width: 800px;
-      line-height: 1.8;
-      animation: slideUp 1.5s ease-in-out;
-    }
-
-    .intro button {
-      margin-top: 25px;
-      padding: 12px 30px;
-      font-size: 18px;
-      border: none;
-      border-radius: 30px;
-      background-color: #00e0ff;
-      color: #000;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    .intro button:hover {
-      transform: scale(1.05);
-      background-color: #02b8d7;
-    }
-
-    /* Countdown Timer */
-    .countdown {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-      margin: 30px 10px 0;
-      max-width: 100%;
-      padding: 0 10px;
-    }
-
-    .countdown-item {
-      background: rgba(0, 224, 255, 0.15);
-      padding: 12px 8px;
-      border-radius: 12px;
-      min-width: 70px;
-      text-align: center;
-      flex: 1;
-      max-width: 90px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-      backdrop-filter: blur(5px);
-      border: 1px solid rgba(0, 224, 255, 0.2);
-    }
-
-    .countdown-number {
-      font-size: 28px;
-      color: #00e0ff;
-      font-weight: 700;
-      text-shadow: 0 0 10px rgba(0, 224, 255, 0.5);
-      margin-bottom: 4px;
-      display: block;
-      line-height: 1;
-    }
-
-    .countdown-label {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.9);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      font-weight: 500;
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 480px) {
-      .countdown {
-        gap: 8px;
-        padding: 0 5px;
-      }
-      
-      .countdown-item {
-        min-width: 60px;
-        padding: 10px 5px;
-        border-radius: 10px;
-      }
-      
-      .countdown-number {
-        font-size: 22px;
-      }
-      
-      .countdown-label {
-        font-size: 10px;
-      }
-    }
-
-    /* ---------- Registration Section ---------- */
-    .registration {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      padding: 80px 20px;
-      background: rgba(0, 0, 0, 0.6);
-    }
-
-    .registration h2 {
-      font-size: 42px;
-      color: #00e0ff;
-      margin-bottom: 30px;
-      text-align: center;
-    }
-
-    .registration img {
-      max-width: 600px;
-      width: 90%;
-      border-radius: 15px;
-      margin: 20px 0;
-      box-shadow: 0 0 20px rgba(0, 224, 255, 0.3);
-    }
-
-    .download-btn {
-      padding: 15px 40px;
-      font-size: 18px;
-      background: #00e0ff;
-      color: #000;
-      border: none;
-      border-radius: 30px;
-      cursor: pointer;
-      text-decoration: none;
-      margin-top: 30px;
-      transition: all 0.3s ease;
-    }
-
-    .download-btn:hover {
-      background: #02b8d7;
-      transform: scale(1.05);
-    }
-
-    /* ---------- History Section ---------- */
-    .history {
-      min-height: 100vh;
-      padding: 100px 20px;
-      background: rgba(0, 0, 0, 0.7);
-    }
-
-    .history h2 {
-      font-size: 42px;
-      color: #00e0ff;
-      text-align: center;
-      margin-bottom: 40px;
-      text-shadow: 0 0 10px rgba(0, 224, 255, 0.5);
-    }
-
-    .video-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 30px;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-
-    .video-card {
-      background: rgba(0, 0, 0, 0.5);
-      border-radius: 15px;
-      overflow: hidden;
-      transition: transform 0.3s ease;
-    }
-
-    .video-card:hover {
-      transform: translateY(-5px);
-    }
-
-    /* YouTube Subscribe Section */
-    .youtube-subscribe {
-      background: rgba(0, 0, 0, 0.5);
-      border-radius: 15px;
-      padding: 20px;
-      margin: 30px 0;
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 0, 0, 0.2);
-    }
-
-    .youtube-content {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    .youtube-icon {
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 50%;
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .youtube-text h3 {
-      color: #fff;
-      margin: 0 0 5px 0;
-      font-size: 18px;
-    }
-
-    .youtube-text p {
-      color: #aaa;
-      margin: 0;
-      font-size: 14px;
-    }
-
-    .youtube-button {
-      background: #FF0000;
-      color: white;
-      border: none;
-      padding: 10px 25px;
-      border-radius: 30px;
-      font-weight: 600;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.3s ease;
-    }
-
-    .youtube-button:hover {
-      background: #cc0000;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
-    }
-
-    .sub-count {
-      background: rgba(255, 255, 255, 0.2);
-      padding: 2px 8px;
-      border-radius: 20px;
-      font-size: 12px;
-    }
-
-    @media (max-width: 768px) {
-      .youtube-content {
-        flex-direction: column;
-        text-align: center;
-      }
-      
-      .youtube-button {
-        width: 100%;
-        justify-content: center;
-      }
-    }
-
-    .video-container {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-    }
-
-    .video-container iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .video-info {
-      padding: 15px;
-    }
-
-    .video-info h3 {
-      color: #00e0ff;
-      margin-bottom: 10px;
-      font-size: 18px;
-    }
-
-    .video-info p {
-      color: #fff;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    /* ---------- Sponsors Section ---------- */
-    .committee {
-      min-height: 100vh;
-      padding: 100px 20px;
-      background: rgba(0, 0, 0, 0.6); /* Changed from rgba(0, 0, 0, 0.7) */
-    }
-
-    .committee h2 {
-      font-size: 42px;
-      color: #00e0ff;
-      text-align: center;
-      margin-bottom: 40px;
-      text-shadow: 0 0 10px rgba(0, 224, 255, 0.5);
-    }
-
-    .committee-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); /* Changed from minmax(200px, 1fr) to minmax(160px, 1fr) */
-      gap: 20px; /* Existing gap */
-      max-width: 1200px; /* Existing max-width */
-      margin: 0 auto; /* Existing margin */
-      padding: 20px; /* Existing padding */
-    }
-
-    .committee-card {
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 15px;
-      padding: 20px;
-      text-align: center;
-      backdrop-filter: blur(5px);
-      transition: transform 0.3s ease;
-    }
-
-    .committee-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 10px 20px rgba(0, 224, 255, 0.2);
-    }
-
-    /* ---------- Committee Section ---------- */
-    .sponsors {
-      min-height: 100vh;
-      padding: 100px 20px;
-      background: rgba(0, 0, 0, 0.7); /* Changed from rgba(0, 0, 0, 0.6) */
-    }
-
-    .sponsors h2 {
-      font-size: 42px;
-      color: #00e0ff;
-      text-align: center;
-      margin-bottom: 40px;
-      text-shadow: 0 0 10px rgba(0, 224, 255, 0.5);
-    }
-
-    .sponsor-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 30px;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-
-    .sponsor-card {
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 15px;
-      padding: 20px;
-      text-align: center;
-      backdrop-filter: blur(5px);
-      transition: transform 0.3s ease;
-    }
-
-    .sponsor-card:hover {
-      transform: translateY(-10px);
-    }
-
-    /* ---------- Committee Section ---------- */
-    .committee {
-      min-height: 100vh;
-      padding: 100px 20px;
-      background: rgba(0, 0, 0, 0.6);
-    }
-
-    .committee h2 {
-      font-size: 42px;
-      color: #00e0ff;
-      text-align: center;
-      margin-bottom: 40px;
-      text-shadow: 0 0 10px rgba(0, 224, 255, 0.5);
-    }
-
-    .committee-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-
-    .committee-card {
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 15px;
-      padding: 20px;
-      text-align: center;
-      backdrop-filter: blur(5px);
-      transition: transform 0.3s ease;
-    }
-
-    .committee-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 10px 20px rgba(0, 224, 255, 0.2);
-    }
-
-    .member-photo {
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      margin: 0 auto 20px;
-      overflow: hidden;
-      border: 4px solid #00e0ff;
-    }
-
-    .member-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .member-info h3 {
-      color: #00e0ff;
-      margin-bottom: 10px;
-      font-size: 22px;
-    }
-
-    .member-info h4 {
-      color: #fff;
-      margin-bottom: 15px;
-      font-size: 18px;
-    }
-
-    .member-info p {
-      color: #ccc;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    /* ---------- About Section ---------- */
-    .about {
-      min-height: 100vh;
-      padding: 100px 20px;
-      background: rgba(0, 0, 0, 0.6);
-    }
-
-    .about h2 {
-      font-size: 42px;
-      color: #00e0ff;
-      text-align: center;
-      margin-bottom: 40px;
-      text-shadow: 0 0 10px rgba(0, 224, 255, 0.5);
-    }
-
-    .about-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 30px;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-
-    .about-card {
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 15px;
-      padding: 30px;
-      backdrop-filter: blur(5px);
-      transition: transform 0.3s ease;
-    }
-
-    .about-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 10px 20px rgba(0, 224, 255, 0.2);
-    }
-
-    .about-icon {
-      font-size: 40px;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-
-    .about-card h3 {
-      color: #00e0ff;
-      font-size: 24px;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-
-    .about-card ul {
-      list-style: none;
-      padding: 0;
-    }
-
-    .about-card ul li {
-      color: #fff;
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 16px;
-    }
-
-    .about-card ul li:last-child {
-      border-bottom: none;
-    }
-
-    /* ---------- Footer ---------- */
-    footer {
-      text-align: center;
-      padding: 15px;
-      background-color: rgba(0,0,0,0.3);
-      color: #ccc;
-    }
-
-    /* ---------- Mobile Responsive Styles ---------- */
-    @media (max-width: 768px) {
-      header {
-        padding: 10px 20px;
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .logo-section {
-        margin-bottom: 15px;
-      }
-
-      .logo-section h1 {
-        font-size: 20px;
-      }
-
-      nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      nav ul li {
-        margin: 5px 10px;
-      }
-
-      .intro h2 {
-        font-size: 32px;
-      }
-
-      .intro p {
-        font-size: 16px;
-      }
-
-      .registration h2,
-      .history h2,
-      .sponsors h2,
-      .committee h2 {
-        font-size: 28px;
-        padding: 0 10px;
-      }
-
-      /* Better committee allocation on small screens: 2 columns, compact cards */
-      .sponsor-grid,
-      .committee-grid {
-        grid-template-columns: repeat(2, minmax(120px, 1fr));
-        gap: 12px;
-        padding: 10px;
-      }
-
-      .committee-card {
-        padding: 12px;
-        border-radius: 12px;
-      }
-
-      .member-photo {
-        width: 110px;
-        height: 110px;
-        border-width: 3px;
-        margin-bottom: 12px;
-      }
-
-      .member-info h3 {
-        font-size: 16px;
-        margin-bottom: 6px;
-      }
-
-      .member-info h4,
-      .member-info p {
-        font-size: 13px;
-      }
-
-      /* ensure images remain crisp and centered */
-      .committee-card,
-      .sponsor-card {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
-        text-align: center;
-      }
-
-      /* make the grid use denser packing on very small devices */
-      body.small-screen .committee-grid {
-        grid-auto-rows: auto;
-      }
-
-      /* Fix header spacing on mobile */
-      body {
-        padding-top: 120px;
-      }
-
-      /* Improve button touch targets */
-      .download-btn {
-        padding: 12px 30px;
-        margin: 20px 10px;
-        width: 80%;
-        max-width: 300px;
-      }
-
-      /* Improve card readability */
-      .sponsor-card,
-      .committee-card,
-      .video-card,
-      .about-card {
-        margin: 10px;
-        padding: 15px;
-      }
-    }
-
-    /* Extra tweaks for very small screens */
-    @media (max-width: 480px) {
-      .sponsor-grid,
-      .committee-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-        padding: 8px;
-      }
-
-      .member-photo {
-        width: 90px;
-        height: 90px;
-        border-width: 2px;
-        margin-bottom: 8px;
-      }
-
-      .member-info h3 {
-        font-size: 14px;
-      }
-
-      .committee-card {
-        padding: 10px;
-      }
-    }
-
-    /* Performance Optimizations */
-    img {
-      content-visibility: auto;
-      contain: paint style layout;
-    }
-
-    /* Enhanced Mobile Menu */
-    .menu-toggle {
-      display: none;
-      flex-direction: column;
-      cursor: pointer;
-      padding: 10px;
-    }
-
-    .menu-toggle span {
-      width: 25px;
-      height: 3px;
-      background: #fff;
-      margin: 2px 0;
-      transition: 0.3s;
-    }
-
-    @media (max-width: 768px) {
-      .menu-toggle {
-        display: flex;
-      }
-
-      nav ul {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        background: rgba(0, 0, 0, 0.9);
-        padding: 20px 0;
-      }
-
-      nav ul.active {
-        display: flex;
-      }
-
-      nav ul li {
-        margin: 10px 0;
-      }
-
-      /* Improve touch targets */
-      nav ul li a {
-        display: block;
-        padding: 10px 20px;
-      }
-
-      /* Better card layouts */
-      .sponsor-grid,
-      .committee-grid {
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 15px;
-        padding: 10px;
-      }
-
-      /* Optimize images for mobile */
-      img {
-        max-width: 100%;
-        height: auto;
-      }
-    }
-
-    /* Tablet Optimizations */
-    @media (min-width: 769px) and (max-width: 1024px) {
-      .sponsor-grid,
-      .committee-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .intro h2 {
-        font-size: 36px;
-      }
-
-      .video-gallery {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    /* Scroll To Top Button */
-    .scroll-top {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #00e0ff;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 999;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-      transition: 0.3s;
-    }
-
-    .scroll-top.visible {
-      display: flex;
-    }
-
-    .scroll-top:hover {
-      transform: translateY(-5px);
-    }
-
-    /* Loading Spinner */
-    .loader {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.9);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 9999;
-    }
-
-    .loader.hidden {
-      display: none;
-    }
-
-    .spinner {
-      width: 50px;
-      height: 50px;
-      border: 5px solid #00e0ff;
-      border-top: 5px solid transparent;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-    }
-
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    /* Social Share Buttons */
-    .social-share {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .share-btn {
-      padding: 10px 20px;
-      border-radius: 25px;
-      color: white;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    .share-btn.facebook { background: #3b5998; }
-    .share-btn.twitter { background: #1da1f2; }
-    .share-btn.whatsapp { background: #25d366; }
-
-    /* Contact Form Styles */
-    .contact-form {
-      max-width: 600px;
-      width: 90%;
-      margin: 30px auto;
-    }
-
-    .form-group {
-      margin-bottom: 20px;
-    }
-
-    .contact-form input,
-    .contact-form textarea {
-      width: 100%;
-      padding: 12px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(0, 224, 255, 0.3);
-      border-radius: 5px;
-      color: white;
-      font-size: 16px;
-    }
-
-    /* Enhanced Footer */
-    .footer-content {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 30px;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 40px 20px;
-    }
-
-    .footer-section h4 {
-      color: #00e0ff;
-      margin-bottom: 20px;
-    }
-
-    .social-links {
-      display: flex;
-      gap: 15px;
-    }
-
-    .social-links a {
-      color: white;
-      font-size: 24px;
-      transition: 0.3s;
-    }
-
-    .social-links a:hover {
-      color: #00e0ff;
-    }
-
-    /* ---------- Slideshow Styles ---------- */
-    .history-slideshow {
-      position: relative;
-      max-width: 700px;
-      margin: 0 auto 40px auto;
-      height: 350px;
-      overflow: hidden;
-      border-radius: 15px;
-      box-shadow: 0 0 20px rgba(0,224,255,0.15);
-      background: rgba(0,0,0,0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      outline: none;
-    }
-
-    .slide-img {
-      width: 100%;
-      height: 350px;
-      object-fit: cover;
-      position: absolute;
-      left: 0;
-      top: 0;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.7s cubic-bezier(.4,0,.2,1);
-    }
-
-    .slide-img.active {
-      opacity: 1;
-      pointer-events: auto;
-      z-index: 1;
-    }
-
-    .slide-controls {
-      position: absolute;
-      width: 100%;
-      top: 50%;
-      left: 0;
-      display: flex;
-      justify-content: space-between;
-      transform: translateY(-50%);
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .slide-controls button {
-      background: rgba(0,224,255,0.7);
-      border: none;
-      color: #000;
-      font-size: 28px;
-      border-radius: 50%;
-      width: 40px;
-      height: 40px;
-      cursor: pointer;
-      pointer-events: auto;
-      transition: background 0.2s;
-      outline: none;
-    }
-
-    .slide-controls button:focus {
-      box-shadow: 0 0 0 2px #00e0ff;
-    }
-
-    .slide-controls button:hover {
-      background: #00e0ff;
-    }
-
-
-    @media (max-width: 768px) {
-      .history-slideshow, .slide-img { height: 180px; }
-    }
-
-    /* Sponsors Section */
-    .sponsors {
-      padding: 60px 20px;
-      background: rgba(0, 0, 0, 0.7);
-    }
-
-    .sponsor-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 25px;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-
-    /* Tournament History Section */
-    .tournament-history {
-      padding: 80px 5%;
-      background: rgba(0, 0, 0, 0.7);
-      text-align: center;
-    }
-
-    .history-container {
-      display: flex;
-      justify-content: space-around;
-      flex-wrap: wrap;
-      gap: 30px;
-      margin-top: 40px;
-    }
-
-    .history-year {
-      background: rgba(0, 0, 0, 0.5);
-      border-radius: 15px;
-      padding: 25px;
-      width: 300px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      border: 1px solid rgba(0, 224, 255, 0.3);
-    }
-
-    .history-year:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0, 224, 255, 0.2);
-    }
-
-    .history-year h3 {
-      color: #00e0ff;
-      font-size: 28px;
-      margin-bottom: 15px;
-      font-weight: 600;
-    }
-
-    .history-year p {
-      color: #ffffff;
-      font-size: 18px;
-      margin: 10px 0;
-      line-height: 1.6;
-    }
-
-    .sponsor-card {
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 15px;
-      padding: 25px 20px;
-      text-align: center;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      backdrop-filter: blur(5px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .sponsor-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0, 224, 255, 0.2);
-    }
-
-    .sponsor-logo img {
-      width: 120px;
-      height: 120px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin: 0 auto 15px;
-      display: block;
-      transition: transform 0.3s ease;
-    }
-
-    .sponsor-card:hover .sponsor-logo img {
-      transform: scale(1.05);
-    }
-
-    .sponsor-info h3 {
-      color: #00e0ff;
-      margin: 15px 0 5px;
-      font-size: 1.2em;
-    }
-
-    .sponsor-info p {
-      color: #fff;
-      font-size: 0.9em;
-      opacity: 0.9;
-      margin: 0;
-    }
-
-    /* Committee Section */
-    .committee {
-      padding: 60px 20px;
-      background: rgba(0, 0, 0, 0.8);
-    }
-
-    .committee-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 25px;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-
-    .committee-card {
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 15px;
-      overflow: hidden;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      text-align: center;
-      padding-bottom: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .committee-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-    }
-
-    .member-photo {
-      width: 100%;
-      height: 200px;
-      overflow: hidden;
-    }
-
-    .member-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-
-    .committee-card:hover .member-photo img {
-      transform: scale(1.05);
-    }
-
-    .member-info h3 {
-      color: #fff;
-      margin: 15px 0 5px;
-      font-size: 1.1em;
-    }
-
-    .member-info p {
-      color: #00e0ff;
-      margin: 5px 0 0;
-      font-size: 0.9em;
-      opacity: 0.9;
-    }
-
-    /* Responsive Adjustments */
-    @media (max-width: 1024px) {
-      .sponsor-grid,
-      .committee-grid {
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 20px;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .sponsor-grid,
-      .committee-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-      }
-
-      .member-photo {
-        height: 180px;
-      }
-
-      .sponsor-logo img {
-        width: 100px;
-        height: 100px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .sponsor-grid,
-      .committee-grid {
-        grid-template-columns: repeat(2, 1fr);
-        max-width: 100%;
-        padding: 0 10px;
-        gap: 10px;
-      }
-
-      .sponsor-card,
-      .committee-card {
-        margin: 0;
-        padding: 15px 10px;
-      }
-
-      .member-photo {
-        height: 140px;
-      }
-
-      .sponsor-logo img {
-        width: 80px;
-        height: 80px;
-      }
-
-      .sponsor-info h3,
-      .member-info h3 {
-        font-size: 1em;
-        margin: 10px 0 3px;
-      }
-
-      .sponsor-info p {
-        font-size: 0.8em;
-      }
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0B3D2E" />
+  <meta name="description" content="DVP Cricket Tournament 2027 - The most exciting village cricket tournament at Devudu Vellam Palli." />
+  <meta name="keywords" content="cricket tournament, DVP cricket, T10 cricket, village cricket, Devudu Vellam Palli, Champions Trophy 2027" />
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DVP Cricket Tournament 2027 | Champions Trophy" />
+  <meta property="og:description" content="DVPPL Season 5 (Devudu Vellam Palli T10 Cricket League) — Matches start Jan 9, 2027. Registration ends Dec 28, 2026. 1st Prize ₹30,000, 2nd Prize ₹20,000." />
+  <meta property="og:image" content="assets/img/dvp.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DVP Cricket Tournament 2027 | Champions Trophy" />
+  <meta name="twitter:description" content="Devudu Vellam Palli T10 Cricket League — Witness the excitement of village cricket like never before!" />
+  <meta name="twitter:image" content="assets/img/dvp.jpg" />
+
+  <link rel="icon" type="image/jpeg" href="assets/img/dvp.jpg" />
+  <link rel="apple-touch-icon" href="assets/img/dvp.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+
+  <title>DVP Cricket Tournament 2027 | Champions Trophy</title>
+  <script defer src="assets/js/main.js"></script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
-  <!-- Loading Spinner -->
-  <div class="loader">
-    <div class="spinner"></div>
-  </div>
+  <!-- Sticky Scoreboard Header -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#home" class="brand-link">
+        <picture>
+          <source srcset="assets/img/dvp.webp" type="image/webp" />
+          <img src="assets/img/dvp.jpg" alt="DVP Cricket Tournament Logo" class="brand-logo" width="1080" height="1079" decoding="async" />
+        </picture>
+        <div class="brand-text">
+          <span class="brand-title">Devudu Vellam Palli Cricket 2027</span>
+          <span class="brand-sub">DVPPL &bull; Season 5</span>
+        </div>
+      </a>
 
-  <!-- Header Section -->
-  <header>
-    <div class="logo-section">
-      <img src="assets/img/dvp.jpg" alt="Tournament Logo">
-      <h1>Devudu Vellam Palli Cricket Tournament 2026</h1>
+      <button type="button" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul id="primary-nav" class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#registration">Registration</a></li>
+          <li><a href="#history">History</a></li>
+          <li><a href="#sponsor">Sponsors</a></li>
+          <li><a href="#umpires">Umpires</a></li>
+          <li><a href="#Committee">Committee</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
     </div>
-
-    <div class="menu-toggle">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-
-    <nav>
-      <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#registration">Registration</a></li>
-        <li><a href="#history">History</a></li>
-        <li><a href="#sponsor">Sponsors</a></li>
-        <li><a href="#Committee">Committee</a></li>
-        <li><a href="#about">About</a></li>
-      </ul>
-    </nav>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <div class="hero-text">
-        <h1>Welcome to the <span class="highlight">Champions Trophy 2026</span></h1>
-        <p class="subtitle">Devudu Vellam Palli T10 Cricket League</p>
-        <p class="description">Witness the excitement of village cricket like never before! Cheer for your favorite teams as talented local players compete with passion, teamwork, and determination.</p>
-      </div>
-      
-      <!-- Countdown Timer -->
-      <div class="countdown-container">
-        <div class="countdown-header">
-          <h3>Tournament Starts In</h3>
-          <div class="countdown-divider"></div>
-        </div>
-        <div class="countdown">
-          <div class="countdown-item">
-            <span class="countdown-number" id="days">63</span>
-            <span class="countdown-label">Days</span>
-          </div>
-          <div class="countdown-separator">:</div>
-          <div class="countdown-item">
-            <span class="countdown-number" id="hours">22</span>
-            <span class="countdown-label">Hours</span>
-          </div>
-          <div class="countdown-separator">:</div>
-          <div class="countdown-item">
-            <span class="countdown-number" id="minutes">32</span>
-            <span class="countdown-label">Minutes</span>
-          </div>
-          <div class="countdown-separator">:</div>
-          <div class="countdown-item">
-            <span class="countdown-number" id="seconds">44</span>
-            <span class="countdown-label">Seconds</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- CTA Ribbon -->
-    <div class="cta-ribbon">
-      <p>🎉 Join us for an unforgettable cricket experience! 🏏</p>
-    </div>
-  </section>
-  
-  <style>
-    /* Hero Section Styling */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 120px 20px 80px;
-      background: linear-gradient(135deg, rgba(10, 25, 47, 0.95) 0%, rgba(26, 26, 46, 0.95) 100%),
-                  url('assets/img/ground.png') center/cover no-repeat;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M54.627 0l.366.005c1.855.072 3.64.412 5.007 1.014l.26.135c1.322.7 2.24 2.38 2.74 4.54l.046.2c.5 2.16.5 4.9.5 7.9v24c0 3-.083 5.74-.5 7.9l-.046.2c-.5 2.16-1.418 3.84-2.74 4.54l-.26.135c-1.322.7-3.152 1.06-5.007 1.014L54.627 48H5.373l-.366-.005c-1.855-.046-3.685-.314-5.007-1.014l-.26-.135C-1.582 46.146-2.5 44.466-3 42.306l-.046-.2C-3.462 39.946-3.5 37.206-3.5 34.206v-24c0-3 .038-5.74.454-7.9l.046-.2c.5-2.16 1.418-3.84 2.74-4.54l.26-.135C1.307-3.29 3.137-3.95 4.992-4.005L5.373-4h49.254zM0 10v24c0 2.8.06 5.2.4 7 .3 1.3.9 2.4 1.5 3 .6.6 1.7 1.1 3 1.5 1.8.3 4.2.4 7 .4h28c2.8 0 5.2-.1 7-.4 1.3-.3 2.4-.9 3-1.5.6-.6 1.1-1.7 1.5-3 .3-1.8.4-4.2.4-7v-24c0-2.8-.1-5.2-.4-7-.3-1.3-.9-2.4-1.5-3-.6-.6-1.7-1.1-3-1.5-1.8-.3-4.2-.4-7-.4h-28c-2.8 0-5.2.1-7 .4-1.3.3-2.4.9-3 1.5-.6.6-1.1 1.7-1.5 3-.3 1.8-.4 4.2-.4 7z' fill='%2300e0ff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
-      opacity: 0.6;
-      z-index: 0;
-    }
-    
-    .hero-content {
-      max-width: 1200px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    
-    .hero-text {
-      max-width: 800px;
-      margin-bottom: 60px;
-    }
-    
-    .hero h1 {
-      font-size: 3.5rem;
-      margin-bottom: 15px;
-      color: #fff;
-      line-height: 1.2;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-    }
-    
-    .hero .highlight {
-      color: #00e0ff;
-      position: relative;
-      display: inline-block;
-    }
-    
-    .hero .highlight::after {
-      content: '';
-      position: absolute;
-      bottom: 5px;
-      left: 0;
-      width: 100%;
-      height: 8px;
-      background: rgba(0, 224, 255, 0.3);
-      z-index: -1;
-      border-radius: 4px;
-    }
-    
-    .hero .subtitle {
-      font-size: 1.5rem;
-      color: #00e0ff;
-      margin-bottom: 25px;
-      font-weight: 500;
-      letter-spacing: 1px;
-    }
-    
-    .hero .description {
-      font-size: 1.2rem;
-      line-height: 1.8;
-      color: rgba(255, 255, 255, 0.9);
-      margin-bottom: 40px;
-    }
-    
-    /* Buttons */
-    .cta-buttons {
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 30px;
-    }
-    
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 32px;
-      border-radius: 50px;
-      font-size: 1.1rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      cursor: pointer;
-      border: 2px solid transparent;
-    }
-    
-    .btn.primary {
-      background: #00e0ff;
-      color: #0a192f;
-      box-shadow: 0 4px 20px rgba(0, 224, 255, 0.3);
-    }
-    
-    .btn.primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 25px rgba(0, 224, 255, 0.4);
-      background: #00c8e6;
-    }
-    
-    .btn.secondary {
-      background: transparent;
-      color: #fff;
-      border: 2px solid rgba(255, 255, 255, 0.2);
-    }
-    
-    .btn.secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
-      transform: translateY(-3px);
-      border-color: rgba(255, 255, 255, 0.3);
-    }
-    
-    /* Countdown Timer */
-    .countdown-container {
-      background: rgba(0, 0, 0, 0.3);
-      backdrop-filter: blur(10px);
-      border-radius: 20px;
-      padding: 30px;
-      width: 100%;
-      max-width: 800px;
-      border: 1px solid rgba(0, 224, 255, 0.2);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-      margin-top: 20px;
-    }
-    
-    .countdown-header {
-      margin-bottom: 25px;
-      position: relative;
-    }
-    
-    .countdown-header h3 {
-      color: #fff;
-      font-size: 1.5rem;
-      margin-bottom: 10px;
-      font-weight: 500;
-    }
-    
-    .countdown-divider {
-      height: 3px;
-      width: 80px;
-      background: linear-gradient(90deg, #00e0ff, transparent);
-      margin: 0 auto;
-      border-radius: 3px;
-    }
-    
-    .countdown {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    
-    .countdown-item {
-      text-align: center;
-      min-width: 100px;
-      padding: 15px 10px;
-      background: rgba(0, 0, 0, 0.3);
-      border-radius: 12px;
-      border: 1px solid rgba(0, 224, 255, 0.1);
-      transition: all 0.3s ease;
-    }
-    
-    .countdown-item:hover {
-      transform: translateY(-5px);
-      background: rgba(0, 0, 0, 0.4);
-      box-shadow: 0 5px 15px rgba(0, 224, 255, 0.1);
-    }
-    
-    .countdown-number {
-      display: block;
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: #00e0ff;
-      margin-bottom: 5px;
-      line-height: 1;
-      text-shadow: 0 0 10px rgba(0, 224, 255, 0.5);
-    }
-    
-    .countdown-label {
-      font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.8);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      font-weight: 500;
-    }
-    
-    .countdown-separator {
-      color: #00e0ff;
-      font-size: 2rem;
-      font-weight: 700;
-      margin: 0 5px;
-      animation: pulse 2s infinite;
-    }
-    
-    /* CTA Ribbon */
-    .cta-ribbon {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: linear-gradient(90deg, #00e0ff, #00a8ff);
-      padding: 15px 0;
-      text-align: center;
-      box-shadow: 0 -5px 20px rgba(0, 224, 255, 0.3);
-      animation: slideUp 0.5s ease-out;
-    }
-    
-    .cta-ribbon p {
-      color: #0a192f;
-      font-weight: 600;
-      font-size: 1.1rem;
-      margin: 0;
-      letter-spacing: 0.5px;
-    }
-    
-    /* Animations */
-    @keyframes pulse {
-      0% { opacity: 0.6; }
-      50% { opacity: 1; }
-      100% { opacity: 0.6; }
-    }
-    
-    @keyframes slideUp {
-      from { transform: translateY(30px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-    
-    /* Responsive Design */
-    @media (max-width: 992px) {
-      .hero h1 {
-        font-size: 2.8rem;
-      }
-      
-      .hero .subtitle {
-        font-size: 1.3rem;
-      }
-      
-      .hero .description {
-        font-size: 1.1rem;
-      }
-      
-      .countdown-item {
-        min-width: 80px;
-        padding: 12px 8px;
-      }
-      
-      .countdown-number {
-        font-size: 2rem;
-      }
-      
-      .countdown-label {
-        font-size: 0.8rem;
-      }
-      
-      .countdown-separator {
-        font-size: 1.5rem;
-      }
-    }
-    
-    @media (max-width: 768px) {
-      .hero {
-        padding: 100px 15px 70px;
-      }
-      
-      .hero h1 {
-        font-size: 2.2rem;
-      }
-      
-      .hero .subtitle {
-        font-size: 1.1rem;
-      }
-      
-      .hero .description {
-        font-size: 1rem;
-      }
-      
-      .btn {
-        padding: 12px 24px;
-        font-size: 1rem;
-      }
-      
-      .countdown-container {
-        padding: 20px 15px;
-      }
-      
-      .countdown-header h3 {
-        font-size: 1.2rem;
-      }
-      
-      .countdown-item {
-        min-width: 70px;
-        padding: 10px 5px;
-      }
-      
-      .countdown-number {
-        font-size: 1.8rem;
-      }
-      
-      .countdown-label {
-        font-size: 0.7rem;
-      }
-      
-      .countdown-separator {
-        font-size: 1.2rem;
-      }
-      
-      .cta-ribbon p {
-        font-size: 0.9rem;
-        padding: 0 10px;
-      }
-    }
-    
-    @media (max-width: 576px) {
-      .hero {
-        padding: 80px 10px 60px;
-      }
-      
-      .hero h1 {
-        font-size: 1.8rem;
-      }
-      
-      .hero .subtitle {
-        font-size: 1rem;
-        margin-bottom: 15px;
-      }
-      
-      .hero .description {
-        font-size: 0.95rem;
-        margin-bottom: 30px;
-      }
-      
-      .cta-buttons {
-        flex-direction: column;
-        gap: 12px;
-        width: 100%;
-      }
-      
-      .btn {
-        width: 100%;
-        padding: 12px;
-      }
-      
-      .countdown {
-        gap: 5px;
-      }
-      
-      .countdown-item {
-        min-width: 60px;
-        padding: 8px 3px;
-      }
-      
-      .countdown-number {
-        font-size: 1.5rem;
-      }
-      
-      .countdown-label {
-        font-size: 0.6rem;
-      }
-      
-      .countdown-separator {
-        font-size: 1rem;
-      }
-      
-      .cta-ribbon p {
-        font-size: 0.8rem;
-      }
-      
-      .countdown-header h3 {
-        font-size: 1rem;
-      }
-    }
-  </style>
-<section class="registration" id="registration" style="padding: 80px 20px; background: linear-gradient(135deg, #0a192f 0%, #0a0f1a 100%); color: #fff; text-align: center; position: relative; overflow: hidden;">
-  <div class="container" style="max-width: 1000px; margin: 0 auto; position: relative; z-index: 2;">
-    <!-- Fixtures Section -->
-    <div class="fixtures-card" style="background: rgba(0, 224, 255, 0.05); backdrop-filter: blur(10px); border-radius: 20px; padding: 50px 30px; margin-bottom: 40px; border: 1px solid rgba(0, 224, 255, 0.3); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);">
-      <div class="status-icon" style="width: 100px; height: 100px; background: rgba(0, 224, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; border: 2px solid #00e0ff;">
-        <i class="fas fa-calendar-alt" style="font-size: 48px; color: #00e0ff;"></i>
-      </div>
-      <h2 style="font-size: 36px; margin-bottom: 15px; color: #fff; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);">Fixtures Out Now!</h2>
-      <p style="font-size: 18px; color: #b8c1ec; max-width: 700px; margin: 0 auto 30px; line-height: 1.6;">
-        The complete schedule for Devudu Vellam Palli T10 Cricket League is now available. Check out the exciting matchups and mark your calendars!
-      </p>
-      <div class="cta-buttons" style="display: flex; gap: 20px; justify-content: center; margin-top: 30px; flex-wrap: wrap;">
-        <a href="fixtures.html" class="cta-button" style="display: inline-flex; align-items: center; background: linear-gradient(135deg, #00e0ff 0%, #00b4d8 100%); color: #0a192f; padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 16px; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0, 224, 255, 0.3);">
-          View Full Schedule <i class="fas fa-arrow-right" style="margin-left: 10px; transition: transform 0.3s ease;"></i>
-        </a>
-        <a href="https://drive.google.com/uc?export=download&id=1ennve_Cfnq2tb0ffZt2vjePK0QGrbZAe" class="secondary-button" style="display: inline-flex; align-items: center; background: rgba(255, 255, 255, 0.1); color: #fff; padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 16px; transition: all 0.3s ease; border: 2px solid rgba(255, 255, 255, 0.2);">
-          Download PDF <i class="fas fa-download" style="margin-left: 10px;"></i>
-        </a>
-        <a href="https://chat.whatsapp.com/CCbh4Sz4mKQKQYhiMRk2r5" target="_blank" rel="noopener noreferrer" class="whatsapp-button" style="display: inline-flex; align-items: center; background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); color: #fff; padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 16px; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(18,140,126,0.2);">
-          Join WhatsApp Group <span style="margin-left:10px; font-size:16px;">💬</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+  <main id="main-content">
+    <!-- 1. Hero Section (Dark + Ground Photo) -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <picture>
+          <source srcset="assets/img/dvp.webp" type="image/webp" />
+          <img src="assets/img/dvp.jpg" alt="Devudu Vellam Palli Cricket Tournament Crest" class="hero-emblem" width="1080" height="1079" fetchpriority="high" decoding="async" />
+        </picture>
 
-  <!-- Tournament History Section -->
-  <section class="tournament-section" id="history">
-    <div class="section-header">
-      <h2>Tournament <span class="highlight">History</span></h2>
-      <p class="section-subtitle">Relive the most memorable moments from previous tournaments</p>
-    </div>
+        <h1 id="hero-title">Welcome to the <span>Champions Trophy 2027</span></h1>
 
-    <!-- Photo Gallery -->
-    <div class="gallery-container">
-      <div class="gallery-slider" id="gallerySlider">
-        <div class="gallery-track">
-          <div class="gallery-slide">
-            <img src="assets/2025/p1.jpg" alt="Team celebrating victory" loading="lazy">
+        <div class="countdown-panel" aria-label="Tournament Countdown">
+          <h2 id="countdownHeading" class="sr-only">Tournament Starts In</h2>
+          <div class="countdown-grid">
+            <div class="countdown-box">
+              <span class="countdown-number" id="days">00</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-box">
+              <span class="countdown-number" id="hours">00</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-box">
+              <span class="countdown-number" id="minutes">00</span>
+              <span class="countdown-label">Minutes</span>
+            </div>
+            <div class="countdown-box">
+              <span class="countdown-number" id="seconds">00</span>
+              <span class="countdown-label">Seconds</span>
+            </div>
           </div>
-          <div class="gallery-slide">
-            <img src="assets/2025/p2.jpg" alt="Batsman hitting a six" loading="lazy">
-          </div>
-          <div class="gallery-slide">
-            <img src="assets/2025/p3.jpg" alt="Bowler in action" loading="lazy">
-          </div>
-          <div class="gallery-slide">
-            <img src="assets/2025/p4.jpg" alt="Crowd cheering" loading="lazy">
-          </div>
-          <div class="gallery-slide">
-            <img src="assets/2025/p5.jpg" alt="Team celebration" loading="lazy">
-          </div>
-          <div class="gallery-slide">
-            <img src="assets/2025/p6.jpg" alt="Award ceremony" loading="lazy">
-          </div>
-          <div class="gallery-slide">
-            <img src="assets/2025/p7.jpg" alt="Award ceremony" loading="lazy">
-          </div>
-          <div class="gallery-slide">
-            <img src="assets/2025/p8.jpg" alt="Award ceremony" loading="lazy">
-          </div>
-          <div class="gallery-slide">
-            <img src="assets/2025/p9.jpg" alt="Award ceremony" loading="lazy">
-          </div>
-          <div class="gallery-slide">
-            <img src="assets/2025/p10.jpg" alt="Award ceremony" loading="lazy">
-          </div>
-          <div class="gallery-slide">
-            <img src="assets/2025/p11.jpg" alt="Award ceremony" loading="lazy">
-          </div>
-          <div class="gallery-slide">
-            <img src="assets/2025/p12.jpg" alt="Award ceremony" loading="lazy">
-          </div>
-          <div class="gallery-slide">
-            <img src="assets/2025/p13.jpg" alt="Award ceremony" loading="lazy">
-          </div>
-          <div class="gallery-slide">
-            <img src="assets/2025/p14.jpg" alt="Award ceremony" loading="lazy">
-          </div>
-          <div class="gallery-slide">
-            <img src="assets/2025/p15.jpg" alt="Award ceremony" loading="lazy">
-          </div>
+          <div id="countdownStatus" class="countdown-status-banner" hidden></div>
         </div>
-        <button class="slider-nav prev" aria-label="Previous slide" style="width: 36px; height: 36px; font-size: 16px; display: flex; align-items: center; justify-content: center;">❮</button>
-        <button class="slider-nav next" aria-label="Next slide" style="width: 36px; height: 36px; font-size: 16px; display: flex; align-items: center; justify-content: center;">❯</button>
-      </div>
-    </div>
 
-    <!-- YouTube & CricHeroes Container -->
-    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; max-width: 1200px; margin: 40px auto; padding: 0 20px;">
-      <!-- YouTube CTA Section -->
-      <div class="youtube-cta-section" style="flex: 1; min-width: 300px; background: linear-gradient(135deg, #0a192f 0%, #1a1a2e 100%); padding: 40px 20px; text-align: center; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);">
-        <div class="youtube-cta" style="max-width: 500px; margin: 0 auto;">
-          <div class="youtube-icon" style="width: 70px; height: 70px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);">
-            <svg viewBox="0 0 24 24" width="35" height="35" fill="#FF0000">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-            </svg>
-          </div>
-          <h3 style="color: #fff; font-size: 1.6rem; margin-bottom: 12px; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">Never Miss a Match</h3>
-          <p style="color: #a0a0a0; font-size: 1rem; margin-bottom: 20px; line-height: 1.5;">Subscribe to our YouTube channel for exclusive content including live match streams, highlights, player interviews, and behind-the-scenes footage of the tournament.</p>
-          <a href="https://www.youtube.com/@Dvptournament" target="_blank" rel="noopener noreferrer" class="btn-subscribe" style="display: inline-flex; align-items: center; justify-content: center; background: #FF0000; color: white; padding: 10px 25px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 15px; box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3); transition: all 0.3s ease; margin-top: 10px; gap: 8px;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-            </svg>
-            Subscribe Now
+        <div class="hero-actions">
+          <a href="fixtures.html" class="btn btn-primary">
+            <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+            <span>View Schedule</span>
+          </a>
+          <a href="https://chat.whatsapp.com/CCbh4Sz4mKQKQYhiMRk2r5" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            <span>Join WhatsApp</span>
           </a>
         </div>
       </div>
+    </section>
 
-      <!-- CricHeroes Section -->
-      <div class="cricheroes-section" style="flex: 1; min-width: 300px; background: linear-gradient(135deg, #0a1a2e 0%, #1a1a2e 100%); padding: 40px 20px; text-align: center; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); position: relative; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease;">
-        <div class="cricheroes-cta" style="max-width: 500px; margin: 0 auto; position: relative; z-index: 2;">
-          <div class="cricheroes-icon" style="width: 80px; height: 80px; background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
-            <img src="assets/img/cricheroeslogo.png" alt="CricHeroes" style="width: 55%; height: 55%; object-fit: contain; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
-          </div>
-          <h3 style="color: #fff; font-size: 1.8rem; margin-bottom: 15px; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.2); letter-spacing: 0.5px;">Live Scores & Updates</h3>
-          <p style="color: #e0e0e0; font-size: 1.05rem; margin-bottom: 25px; line-height: 1.6; max-width: 90%; margin-left: auto; margin-right: auto; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">
-            Follow <span style="color: #00e0ff; font-weight: 600;">DEVUDU VELLAMPALLI T10 CRICKET TOURNAMENT SEASON-4</span> with live scores, match updates, and player statistics on CricHeroes.
+    <!-- 2. Registration / Fixtures Strip (Light) -->
+    <section class="section section--light" id="registration" aria-labelledby="registration-cta-title">
+      <div class="container">
+        <article class="card spotlight-card reveal">
+          <span class="section-eyebrow">DVPPL Season 5 &bull; Devudu Vellam Palli T10 Cricket League</span>
+          <h2 id="registration-cta-title">2027 Registrations Are Open!</h2>
+          <p class="spotlight-lead">
+            Sportsmanship Builds Champions... Not Just Winners! Team registrations for DVPPL Season 5 Cricket Tournament 2027 are open until December 28, 2026. Matches kick off on January 9, 2027. For queries, call +91 6380632525.
           </p>
-          <a href="https://cricheroes.com/tournament/1677100/DEVUDU-VELLAMPALLI-T10-CRICKET-TOURNAMENT-SEASON-4" target="_blank" rel="noopener noreferrer" class="btn-cricheroes" style="display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #00b8c9 0%, #008c9e 100%); color: white; padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 15px; box-shadow: 0 6px 20px rgba(0, 184, 201, 0.3); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); margin-top: 10px; gap: 8px; border: none; cursor: pointer; position: relative; overflow: hidden; transform: translateZ(0);">
-            <span style="position: relative; z-index: 2; display: flex; align-items: center; gap: 8px;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white" style="flex-shrink: 0; transition: transform 0.3s ease;">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
-              </svg>
-              View on CricHeroes
-            </span>
-            <span style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #00a8b8 0%, #007c8c 100%); opacity: 0; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1;"></span>
-            <span style="position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: all 0.6s ease; z-index: 2;"></span>
-          </a>
-        </div>
-        <!-- Decorative elements -->
-        <div style="position: absolute; top: 10px; right: 10px; opacity: 0.05; z-index: 1; pointer-events: none; animation: float 6s ease-in-out infinite;">
-          <svg width="80" height="80" viewBox="0 0 24 24" fill="#00b8c9">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
-          </svg>
-        </div>
-        <div style="position: absolute; bottom: -20px; left: -20px; width: 100px; height: 100px; border-radius: 50%; background: radial-gradient(circle, rgba(0,184,201,0.1) 0%, rgba(10,26,46,0) 70%); z-index: 1; pointer-events: none;"></div>
-      </div>
-    </div>
 
-    <!-- Past Champions -->
-    <div class="champions-section" style="padding: 20px 0;">
-      <div class="section-header" style="text-align: center; margin-bottom: 15px;">
-        <h3 class="champions-title" style="margin: 0 0 5px 0; font-size: 2rem; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">
-          Past <span class="highlight" style="color: #ff4d4d;">Champions</span>
-        </h3>
-        <div class="section-divider" style="width: 80px; height: 3px; background: linear-gradient(90deg, #ff4d4d, #cc0000); margin: 10px auto 20px; border-radius: 3px;"></div>
+          <div class="spotlight-meta" aria-label="Season 5 Key Facts">
+            <span class="meta-pill"><i class="fas fa-calendar-check" aria-hidden="true"></i> Matches Start: Jan 9, 2027</span>
+            <span class="meta-pill"><i class="fas fa-hourglass-end" aria-hidden="true"></i> Reg. Ends: 28 Dec 2026</span>
+            <span class="meta-pill"><i class="fas fa-coins" aria-hidden="true"></i> Entry Fee: ₹2,000/-</span>
+            <span class="meta-pill"><i class="fas fa-trophy" aria-hidden="true"></i> 1st Prize: ₹30,000/-</span>
+            <span class="meta-pill"><i class="fas fa-award" aria-hidden="true"></i> 2nd Prize: ₹20,000/-</span>
+            <span class="meta-pill"><i class="fas fa-baseball-ball" aria-hidden="true"></i> Ball: Red Vicky Ball</span>
+          </div>
+
+          <div class="cta-buttons">
+            <a href="registration.html" class="btn btn-primary">
+              <i class="fas fa-user-plus" aria-hidden="true"></i>
+              <span>Register Your Team</span>
+            </a>
+            <a href="https://chat.whatsapp.com/CCbh4Sz4mKQKQYhiMRk2r5" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i>
+              <span>Join WhatsApp Group</span>
+            </a>
+          </div>
+        </article>
       </div>
-      <div class="section-title-container" style="display: flex; flex-direction: column; align-items: center; gap: 5px; margin-bottom: 20px;">
-        <div class="session-stars-container" style="width: 100%; display: flex; justify-content: center; margin: 15px 0;">
-          <a href="achievements.html" class="session-stars-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; background: linear-gradient(135deg, #ff4d4d 0%, #cc0000 100%); color: white; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1rem; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.5, 1); box-shadow: 0 4px 15px rgba(255, 77, 77, 0.3); position: relative; overflow: hidden; z-index: 1; border: none; cursor: pointer; font-family: 'Poppins', sans-serif; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);">
-            <span class="btn-content" style="position: relative; z-index: 2; display: flex; align-items: center; gap: 10px;">
-              <i class="fas fa-trophy" style="font-size: 1em; color: #ffd700; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));"></i>
+    </section>
+
+    <!-- 3. Tournament History Section (Dark) -->
+    <section class="section section--dark" id="history" aria-labelledby="history-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Legacy &amp; Highlights</span>
+          <h2 id="history-title">Tournament History</h2>
+          <p class="section-subtitle">Relive the most memorable moments from previous tournaments</p>
+          <div class="section-rule"></div>
+        </header>
+
+        <!-- Infinite Photo Carousel -->
+        <div class="gallery-wrapper reveal">
+          <div class="gallery-slider" id="gallerySlider" tabindex="0" aria-roledescription="carousel" aria-label="2026 Tournament Photo Gallery">
+            <div class="gallery-track">
+              <div class="gallery-slide" data-slide-index="0">
+                <picture>
+                  <source srcset="assets/2026/p1.webp" type="image/webp" />
+                  <img src="assets/2026/p1.jpg" alt="2026 DVP Cricket Tournament moment 1" width="1346" height="897" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="gallery-slide" data-slide-index="1">
+                <picture>
+                  <source srcset="assets/2026/p2.webp" type="image/webp" />
+                  <img src="assets/2026/p2.jpg" alt="2026 DVP Cricket Tournament moment 2" width="1346" height="897" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="gallery-slide" data-slide-index="2">
+                <picture>
+                  <source srcset="assets/2026/p3.webp" type="image/webp" />
+                  <img src="assets/2026/p3.jpg" alt="2026 DVP Cricket Tournament moment 3" width="1346" height="897" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="gallery-slide" data-slide-index="3">
+                <picture>
+                  <source srcset="assets/2026/p4.webp" type="image/webp" />
+                  <img src="assets/2026/p4.jpg" alt="2026 DVP Cricket Tournament moment 4" width="1346" height="897" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="gallery-slide" data-slide-index="4">
+                <picture>
+                  <source srcset="assets/2026/p5.webp" type="image/webp" />
+                  <img src="assets/2026/p5.jpg" alt="2026 DVP Cricket Tournament moment 5" width="1346" height="897" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="gallery-slide" data-slide-index="5">
+                <picture>
+                  <source srcset="assets/2026/p6.webp" type="image/webp" />
+                  <img src="assets/2026/p6.jpg" alt="2026 DVP Cricket Tournament moment 6" width="1346" height="897" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="gallery-slide" data-slide-index="6">
+                <picture>
+                  <source srcset="assets/2026/p7.webp" type="image/webp" />
+                  <img src="assets/2026/p7.jpg" alt="2026 DVP Cricket Tournament moment 7" width="1346" height="897" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="gallery-slide" data-slide-index="7">
+                <picture>
+                  <source srcset="assets/2026/p8.webp" type="image/webp" />
+                  <img src="assets/2026/p8.jpg" alt="2026 DVP Cricket Tournament moment 8" width="1346" height="897" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="gallery-slide" data-slide-index="8">
+                <picture>
+                  <source srcset="assets/2026/p9.webp" type="image/webp" />
+                  <img src="assets/2026/p9.jpg" alt="2026 DVP Cricket Tournament moment 9" width="1346" height="897" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="gallery-slide" data-slide-index="9">
+                <picture>
+                  <source srcset="assets/2026/p10.webp" type="image/webp" />
+                  <img src="assets/2026/p10.jpg" alt="2026 DVP Cricket Tournament moment 10" width="1346" height="897" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="gallery-slide" data-slide-index="10">
+                <picture>
+                  <source srcset="assets/2026/p11.webp" type="image/webp" />
+                  <img src="assets/2026/p11.jpg" alt="2026 DVP Cricket Tournament moment 11" width="1346" height="897" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="gallery-slide" data-slide-index="11">
+                <picture>
+                  <source srcset="assets/2026/p12.webp" type="image/webp" />
+                  <img src="assets/2026/p12.jpg" alt="2026 DVP Cricket Tournament moment 12" width="1346" height="897" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="gallery-slide" data-slide-index="12">
+                <picture>
+                  <source srcset="assets/2026/p13.webp" type="image/webp" />
+                  <img src="assets/2026/p13.jpg" alt="2026 DVP Cricket Tournament moment 13" width="1196" height="897" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="gallery-slide is-portrait" data-slide-index="13">
+                <picture>
+                  <source srcset="assets/2026/p14.webp" type="image/webp" />
+                  <img src="assets/2026/p14.jpg" alt="2026 DVP Cricket Award Ceremony" width="674" height="897" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="gallery-slide" data-slide-index="14">
+                <picture>
+                  <source srcset="assets/2026/p15.webp" type="image/webp" />
+                  <img src="assets/2026/p15.jpg" alt="2026 DVP Cricket Award Presentation" width="1346" height="897" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+            </div>
+
+            <button type="button" class="slider-nav prev" aria-label="Previous slide">
+              <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="slider-nav next" aria-label="Next slide">
+              <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
+            <div class="gallery-counter" aria-live="polite">1 / 15</div>
+          </div>
+          <div id="galleryDots" class="gallery-dots" aria-label="Gallery slide indicators"></div>
+        </div>
+
+        <!-- YouTube & CricHeroes Hub -->
+        <div class="media-grid">
+          <article class="card media-card reveal">
+            <div class="media-badge" aria-hidden="true">
+              <i class="fab fa-youtube"></i>
+            </div>
+            <div>
+              <h3>Never Miss a Match</h3>
+              <p>
+                Subscribe to our YouTube channel for exclusive content including live match streams, highlights, player interviews, and behind-the-scenes footage of the tournament.
+              </p>
+            </div>
+            <a href="https://www.youtube.com/@Dvptournament" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i class="fab fa-youtube" aria-hidden="true"></i>
+              <span>Subscribe Now</span>
+            </a>
+          </article>
+
+          <article class="card media-card reveal">
+            <div class="media-badge">
+              <picture>
+                <source srcset="assets/img/cricheroeslogo.webp" type="image/webp" />
+                <img src="assets/img/cricheroeslogo.png" alt="CricHeroes Logo" width="240" height="240" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div>
+              <h3>Live Scores &amp; Updates</h3>
+              <p>
+                Follow DEVUDU VELLAMPALLI T10 CRICKET TOURNAMENT SEASON-4 with live scores, match updates, and player statistics on CricHeroes.
+              </p>
+            </div>
+            <a href="https://cricheroes.com/tournament/1677100/DEVUDU-VELLAMPALLI-T10-CRICKET-TOURNAMENT-SEASON-4" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <i class="fas fa-chart-line" aria-hidden="true"></i>
+              <span>View on CricHeroes</span>
+            </a>
+          </article>
+        </div>
+
+        <!-- Past Champions -->
+        <div class="champions-block">
+          <div class="champions-header reveal">
+            <span class="section-eyebrow">Hall of Fame</span>
+            <h3>Past Champions</h3>
+            <a href="achievements.html" class="btn btn-primary">
+              <i class="fas fa-trophy" aria-hidden="true"></i>
               <span>Session Stars</span>
-              <i class="fas fa-arrow-right" style="font-size: 0.9em; transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);"></i>
-            </span>
-            <span class="btn-shine" style="position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent); transition: 0.6s ease; z-index: 2;"></span>
-          </a>
+            </a>
+          </div>
+
+          <div class="champions-grid">
+            <article class="card champion-card reveal">
+              <div class="trophy-icon" aria-hidden="true"><i class="fas fa-trophy"></i></div>
+              <div class="champion-year">2026</div>
+              <span class="champion-label">Champions</span>
+              <h4 class="champion-team">Lingasamudhram - A</h4>
+              <div class="runner-up">
+                <span>Runner-up</span>
+                <p>Devudu VellamPalli - A</p>
+              </div>
+            </article>
+
+            <article class="card champion-card reveal">
+              <div class="trophy-icon" aria-hidden="true"><i class="fas fa-trophy"></i></div>
+              <div class="champion-year">2025</div>
+              <span class="champion-label">Champions</span>
+              <h4 class="champion-team">Mopur</h4>
+              <div class="runner-up">
+                <span>Runner-up</span>
+                <p>D.Vellampalli</p>
+              </div>
+            </article>
+
+            <article class="card champion-card reveal">
+              <div class="trophy-icon" aria-hidden="true"><i class="fas fa-trophy"></i></div>
+              <div class="champion-year">2024</div>
+              <span class="champion-label">Champions</span>
+              <h4 class="champion-team">Mittavaddipalli</h4>
+              <div class="runner-up">
+                <span>Runner-up</span>
+                <p>Lingasamudram</p>
+              </div>
+            </article>
+
+            <article class="card champion-card reveal">
+              <div class="trophy-icon" aria-hidden="true"><i class="fas fa-trophy"></i></div>
+              <div class="champion-year">2023</div>
+              <span class="champion-label">Champions</span>
+              <h4 class="champion-team">D.Vaddipalli</h4>
+              <div class="runner-up">
+                <span>Runner-up</span>
+                <p>D.Vellampalli</p>
+              </div>
+            </article>
+          </div>
         </div>
-        <style>
-          .session-stars-btn {
-            will-change: transform, box-shadow;
-          }
-          .session-stars-btn:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 8px 25px rgba(255, 77, 77, 0.4);
-          }
-          .session-stars-btn:hover .fa-arrow-right {
-            transform: translateX(5px);
-          }
-          .session-stars-btn:active {
-            transform: translateY(1px) scale(0.98);
-            box-shadow: 0 3px 10px rgba(255, 77, 77, 0.3);
-          }
-          .session-stars-btn:hover .btn-shine {
-            left: 100%;
-          }
-          @media (max-width: 768px) {
-            .session-stars-container {
-              padding: 0 15px;
-            }
-            .session-stars-btn {
-              width: 100%;
-              max-width: 280px;
-              padding: 16px 24px;
-              font-size: 1rem;
-              margin: 15px 0 5px;
-              border-radius: 12px;
-            }
-            .session-stars-btn .btn-content {
-              gap: 8px;
-            }
-          }
-          @media (max-width: 480px) {
-            .session-stars-btn {
-              padding: 14px 20px;
-              font-size: 0.95rem;
-              border-radius: 10px;
-            }
-            .session-stars-btn i.fa-trophy {
-              font-size: 0.9em;
-            }
-          }
-        </style>
       </div>
-      <div class="champions-grid">
-        <div class="champion-card">
-          <div class="trophy">🏆</div>
-          <div class="champion-year">2025</div>
-          <div class="champion-details">
-            <h4>Champions</h4>
-            <p class="team">Mopur</p>
-            <div class="runner-up">
-              <span>Runner-up:</span>
-              <p>D.Vellampalli</p>
+    </section>
+
+    <!-- 4. Sponsors Section (Light) -->
+    <section class="section section--light" id="sponsor" aria-labelledby="sponsors-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Official Partners</span>
+          <h2 id="sponsors-title">Our Valued Sponsors</h2>
+          <div class="section-rule"></div>
+        </header>
+
+        <div class="sponsors-grid">
+          <article class="card person-card reveal">
+            <div class="person-avatar">
+              <picture>
+                <source srcset="assets/committee/Sagar.webp" type="image/webp" />
+                <img src="assets/committee/Sagar.jpg" alt="Vidya Sagar - Platinum Sponsor" width="1354" height="1672" loading="lazy" decoding="async" />
+              </picture>
             </div>
-          </div>
-        </div>
-
-        <div class="champion-card">
-          <div class="trophy">🏆</div>
-          <div class="champion-year">2024</div>
-          <div class="champion-details">
-            <h4>Champions</h4>
-            <p class="team">Mittavaddipalli</p>
-            <div class="runner-up">
-              <span>Runner-up:</span>
-              <p>Lingasamudram</p>
+            <div class="person-meta">
+              <h3>Vidya Sagar</h3>
+              <span class="person-role">Tournament Sponsor</span>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <div class="champion-card">
-          <div class="trophy">🏆</div>
-          <div class="champion-year">2023</div>
-          <div class="champion-details">
-            <h4>Champions</h4>
-            <p class="team">D.Vaddipalli</p>
-            <div class="runner-up">
-              <span>Runner-up:</span>
-              <p>D.Vellampalli</p>
+          <article class="card person-card reveal">
+            <div class="person-avatar">
+              <picture>
+                <source srcset="assets/committee/Satish.webp" type="image/webp" />
+                <img src="assets/committee/Satish.jpg" alt="Satish - Tournament Sponsor" width="247" height="330" loading="lazy" decoding="async" />
+              </picture>
             </div>
+            <div class="person-meta">
+              <h3>Satish</h3>
+              <span class="person-role">Tournament Sponsor</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Umpires Section (Light) -->
+    <section class="section section--light section--divided" id="umpires" aria-labelledby="umpires-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Match Officials</span>
+          <h2 id="umpires-title">Our Umpires</h2>
+          <div class="section-rule"></div>
+        </header>
+
+        <div class="people-grid">
+          <article class="card person-card reveal">
+            <div class="person-avatar">
+              <picture>
+                <source srcset="assets/umpires/B.siva.webp" type="image/webp" />
+                <img src="assets/umpires/B.siva.jpg" alt="Umpire Siva" width="420" height="474" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="person-meta">
+              <h3>Siva</h3>
+              <span class="person-role">Official Umpire</span>
+            </div>
+          </article>
+
+          <article class="card person-card reveal">
+            <div class="person-avatar">
+              <picture>
+                <source srcset="assets/umpires/Anil.webp" type="image/webp" />
+                <img src="assets/umpires/Anil.jpg" alt="Umpire Anil" width="635" height="879" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="person-meta">
+              <h3>Anil</h3>
+              <span class="person-role">Official Umpire</span>
+            </div>
+          </article>
+
+          <article class="card person-card reveal">
+            <div class="person-avatar">
+              <picture>
+                <source srcset="assets/umpires/SathishK.webp" type="image/webp" />
+                <img src="assets/umpires/SathishK.jpg" alt="Umpire Satish" width="280" height="323" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="person-meta">
+              <h3>Satish</h3>
+              <span class="person-role">Official Umpire</span>
+            </div>
+          </article>
+
+          <article class="card person-card reveal">
+            <div class="person-avatar">
+              <picture>
+                <source srcset="assets/umpires/PT.webp" type="image/webp" />
+                <img src="assets/umpires/PT.jpg" alt="Umpire Venky" width="648" height="1041" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="person-meta">
+              <h3>Venky</h3>
+              <span class="person-role">Official Umpire</span>
+            </div>
+          </article>
+
+          <article class="card person-card reveal">
+            <div class="person-avatar">
+              <picture>
+                <source srcset="assets/umpires/Sanjay.webp" type="image/webp" />
+                <img src="assets/umpires/Sanjay.jpg" alt="Umpire Sanjay" width="804" height="959" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="person-meta">
+              <h3>Sanjay</h3>
+              <span class="person-role">Official Umpire</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Organizing Committee Section (Light) -->
+    <section class="section section--light section--divided" id="Committee" aria-labelledby="committee-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Tournament Leadership</span>
+          <h2 id="committee-title">Our Committee Members</h2>
+          <div class="section-rule"></div>
+        </header>
+
+        <div class="people-grid">
+          <article class="card person-card reveal">
+            <div class="person-avatar">
+              <picture>
+                <source srcset="assets/committee/Siva.webp" type="image/webp" />
+                <img src="assets/committee/Siva.jpg" alt="Siva - Organizing Committee" width="749" height="924" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="person-meta">
+              <h3>Siva</h3>
+              <span class="person-role">Organizing Committee</span>
+            </div>
+          </article>
+
+          <article class="card person-card reveal">
+            <div class="person-avatar">
+              <picture>
+                <source srcset="assets/committee/paresh.webp" type="image/webp" />
+                <img src="assets/committee/paresh.jpg" alt="Paresh - Organizing Committee" width="910" height="1256" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="person-meta">
+              <h3>Paresh</h3>
+              <span class="person-role">Organizing Committee</span>
+            </div>
+          </article>
+
+          <article class="card person-card reveal">
+            <div class="person-avatar">
+              <picture>
+                <source srcset="assets/committee/koti.webp" type="image/webp" />
+                <img src="assets/committee/koti.jpg" alt="Koti - Organizing Committee" width="191" height="223" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="person-meta">
+              <h3>Koti</h3>
+              <span class="person-role">Organizing Committee</span>
+            </div>
+          </article>
+
+          <article class="card person-card reveal">
+            <div class="person-avatar">
+              <picture>
+                <source srcset="assets/committee/sandeep.webp" type="image/webp" />
+                <img src="assets/committee/sandeep.jpg" alt="Sandeep - Organizing Committee" width="326" height="510" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="person-meta">
+              <h3>Sandeep</h3>
+              <span class="person-role">Organizing Committee</span>
+            </div>
+          </article>
+
+          <article class="card person-card reveal">
+            <div class="person-avatar">
+              <picture>
+                <source srcset="assets/committee/Vinod1.webp" type="image/webp" />
+                <img src="assets/committee/Vinod1.jpg" alt="Vinod - Organizing Committee" width="618" height="786" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="person-meta">
+              <h3>Vinod</h3>
+              <span class="person-role">Organizing Committee</span>
+            </div>
+          </article>
+
+          <article class="card person-card reveal">
+            <div class="person-avatar">
+              <picture>
+                <source srcset="assets/committee/balu.webp" type="image/webp" />
+                <img src="assets/committee/balu.jpg" alt="Balu - Organizing Committee" width="808" height="1280" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="person-meta">
+              <h3>Balu</h3>
+              <span class="person-role">Organizing Committee</span>
+            </div>
+          </article>
+
+          <article class="card person-card reveal">
+            <div class="person-avatar">
+              <picture>
+                <source srcset="assets/committee/vishnu.webp" type="image/webp" />
+                <img src="assets/committee/vishnu.png" alt="Vishnu - Organizing Committee" width="513" height="687" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="person-meta">
+              <h3>Vishnu</h3>
+              <span class="person-role">Organizing Committee</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. About Section with Scoreboard Stat Counters (Dark) -->
+    <section class="section section--dark" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Tournament Briefing</span>
+          <h2 id="about-title">About The Tournament</h2>
+          <div class="section-rule"></div>
+        </header>
+
+        <!-- Animated Stat Counters -->
+        <div class="stats-kpi-grid reveal" aria-label="Tournament Key Statistics">
+          <div class="card kpi-card">
+            <div class="kpi-value" data-count="30000" data-prefix="₹">₹30,000</div>
+            <div class="kpi-label">First Prize</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-value" data-count="20000" data-prefix="₹">₹20,000</div>
+            <div class="kpi-label">Second Prize</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-value" data-count="2000" data-prefix="₹">₹2,000</div>
+            <div class="kpi-label">Entry Fee</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-value" data-count="40">40</div>
+            <div class="kpi-label">Total Teams</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-value" data-count="1000" data-suffix="+">1,000+</div>
+            <div class="kpi-label">Seating Capacity</div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <style>
-    /* Tournament Section */
-    .tournament-section {
-      padding: 80px 20px;
-      background: linear-gradient(135deg, #0a192f 0%, #0a0f1a 100%);
-      color: #fff;
-      position: relative;
-      overflow: hidden;
-    }
+        <div class="about-grid">
+          <article class="card about-card reveal">
+            <h3><i class="fas fa-trophy" aria-hidden="true"></i> Tournament Details</h3>
+            <ul class="about-list">
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>Matches Start: January 9, 2027 (Season 5)</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>Registration Ends: December 28, 2026</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>Entry Fee: ₹2,000/- per team</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>First Prize: ₹30,000/- &bull; Second Prize: ₹20,000/-</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>Ball Type: Red Vicky Ball (New ball ₹100/match)</span></li>
+            </ul>
+          </article>
 
-    .section-header {
-      text-align: center;
-      max-width: 800px;
-      margin: 0 auto 50px;
-    }
+          <article class="card about-card reveal">
+            <h3><i class="fas fa-clipboard-check" aria-hidden="true"></i> Key Rules</h3>
+            <ul class="about-list">
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>10 overs/innings (2 overs max/bowler &bull; 3-over Power Play)</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>All team players must belong to the same village</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>All cricket rules apply except LBW and Leg Byes</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>Umpire's decision is final (penalties apply for arguing)</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>Matches will be conducted strictly as per schedule</span></li>
+            </ul>
+          </article>
 
-    .section-header h2 {
-      font-size: 3rem;
-      margin-bottom: 15px;
-      background: linear-gradient(90deg, #00e0ff, #00ff9d);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 20px rgba(0, 224, 255, 0.3);
-    }
-
-    .section-subtitle {
-      font-size: 1.1rem;
-      color: #b3c6d9;
-      line-height: 1.6;
-    }
-
-    /* Gallery Slider */
-    .gallery-container {
-      max-width: 1200px;
-      margin: 0 auto 60px;
-      position: relative;
-      overflow: hidden;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    }
-
-    .gallery-slider {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-    }
-
-    .gallery-track {
-      display: flex;
-      transition: transform 0.5s ease;
-      height: 400px;
-    }
-
-    .gallery-slide {
-      min-width: 100%;
-      height: 100%;
-    }
-
-    .gallery-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .slider-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(0, 224, 255, 0.2);
-      color: white;
-      border: none;
-      padding: 15px;
-      cursor: pointer;
-      font-size: 1.5rem;
-      backdrop-filter: blur(5px);
-      border-radius: 50%;
-      width: 50px;
-      height: 50px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s ease;
-      z-index: 10;
-    }
-
-    .slider-nav:hover {
-      background: rgba(0, 224, 255, 0.4);
-    }
-
-    .slider-nav.prev {
-      left: 20px;
-    }
-
-    .slider-nav.next {
-      right: 20px;
-    }
-
-    /* Video Section */
-    .video-section {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 30px;
-      max-width: 1200px;
-      margin: 0 auto 60px;
-    }
-
-    .video-card {
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .video-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 30px rgba(0, 224, 255, 0.2);
-    }
-
-    .video-wrapper {
-      position: relative;
-      padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-      height: 0;
-      overflow: hidden;
-    }
-
-    .video-wrapper iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .video-meta {
-      padding: 20px;
-    }
-
-    .video-meta h3 {
-      color: #00e0ff;
-      margin-bottom: 10px;
-      font-size: 1.4rem;
-    }
-
-    .video-meta p {
-      color: #b3c6d9;
-      line-height: 1.6;
-    }
-
-    /* YouTube CTA */
-    .youtube-cta {
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 12px;
-      padding: 30px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      border: 1px solid rgba(0, 224, 255, 0.1);
-      transition: all 0.3s ease;
-    }
-
-    .youtube-cta:hover {
-      background: rgba(255, 255, 255, 0.05);
-      transform: translateY(-3px);
-      box-shadow: 0 5px 20px rgba(0, 224, 255, 0.1);
-    }
-
-    .youtube-icon {
-      width: 60px;
-      height: 60px;
-      background: rgba(255, 0, 0, 0.1);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
-
-    .youtube-icon svg {
-      width: 30px;
-      height: 30px;
-    }
-
-    .youtube-cta h3 {
-      color: #fff;
-      font-size: 1.5rem;
-      margin-bottom: 10px;
-    }
-
-    .youtube-cta p {
-      color: #b3c6d9;
-      margin-bottom: 20px;
-      line-height: 1.6;
-    }
-
-    .btn-subscribe {
-      display: inline-block;
-      background: #ff0000;
-      color: white;
-      padding: 12px 25px;
-      border-radius: 30px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      border: none;
-      cursor: pointer;
-      font-size: 1rem;
-    }
-
-    .btn-subscribe:hover {
-      background: #cc0000;
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
-    }
-
-    /* Achievements Button */
-    @keyframes pulseRed {
-      0% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.6); }
-      70% { box-shadow: 0 0 0 10px rgba(255, 77, 77, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); }
-    }
-    
-    .achievements-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 28px;
-      background: linear-gradient(135deg, #ff4d4d, #ff1a1a);
-      color: #fff !important;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      border-radius: 50px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-      position: relative;
-      overflow: hidden;
-      z-index: 1;
-      box-shadow: 0 6px 20px rgba(255, 77, 77, 0.4);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      font-size: 0.9rem;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-    }
-    
-    .achievements-btn::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-      transition: 0.6s ease-in-out;
-      z-index: -1;
-    }
-    
-    .achievements-btn:hover::before {
-      left: 100%;
-      transform: translateX(100%);
-    }
-    
-    .achievements-btn:hover {
-      background: linear-gradient(135deg, #ff3333, #cc0000);
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 10px 30px rgba(255, 51, 51, 0.6);
-      border-color: rgba(255, 255, 255, 0.5);
-      animation: pulseRed 1.5s infinite;
-    }
-    
-    .achievements-btn i {
-      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-      font-size: 1.1em;
-    }
-    
-    .achievements-btn:hover i {
-      transform: translateX(7px);
-      text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
-    }
-
-    /* Champions Section */
-    .champions-section {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .champions-title {
-      text-align: center;
-      font-size: 2.2rem;
-      margin-bottom: 40px;
-      color: #fff;
-    }
-
-    .champions-title .highlight {
-      background: linear-gradient(90deg, #00e0ff, #00ff9d);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .champions-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 25px;
-      margin-top: 30px;
-    }
-
-    .champion-card {
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 12px;
-      padding: 25px;
-      text-align: center;
-      border: 1px solid rgba(0, 224, 255, 0.1);
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .champion-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #00e0ff, #00ff9d);
-    }
-
-    .champion-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 30px rgba(0, 224, 255, 0.1);
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .trophy {
-      font-size: 3rem;
-      margin-bottom: 10px;
-      text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
-    }
-
-    .champion-year {
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: #00e0ff;
-      margin-bottom: 15px;
-      position: relative;
-      display: inline-block;
-    }
-
-    .champion-year::after {
-      content: '';
-      position: absolute;
-      bottom: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 40px;
-      height: 3px;
-      background: linear-gradient(90deg, #00e0ff, #00ff9d);
-      border-radius: 3px;
-    }
-
-    .champion-details h4 {
-      color: #fff;
-      font-size: 1.2rem;
-      margin: 15px 0 5px;
-    }
-
-    .team {
-      font-size: 1.4rem;
-      font-weight: 600;
-      color: #fff;
-      margin: 10px 0 15px;
-    }
-
-    .runner-up {
-      margin-top: 15px;
-      padding-top: 15px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .runner-up span {
-      color: #b3c6d9;
-      font-size: 0.9rem;
-      display: block;
-      margin-bottom: 5px;
-    }
-
-    .runner-up p {
-      color: #fff;
-      font-weight: 500;
-    }
-
-    /* Responsive Design */
-    @media (max-width: 1024px) {
-      .video-section {
-        grid-template-columns: 1fr;
-      }
-      
-      .gallery-track {
-        height: 350px;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .section-header h2 {
-        font-size: 2.2rem;
-      }
-      
-      .champions-grid {
-        grid-template-columns: 1fr;
-        max-width: 500px;
-        margin: 0 auto;
-      }
-      
-      .gallery-track {
-        height: 300px;
-      }
-      
-      .champion-card {
-        padding: 20px 15px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .section-header h2 {
-        font-size: 1.8rem;
-      }
-      
-      .champions-title {
-        font-size: 1.8rem;
-      }
-      
-      .gallery-track {
-        height: 250px;
-      }
-      
-      .slider-nav {
-        width: 40px;
-        height: 40px;
-        font-size: 1.2rem;
-      }
-    }
-  </style>
-
-  <script>
-    // Gallery Slider Functionality
-    document.addEventListener('DOMContentLoaded', function() {
-      const track = document.querySelector('.gallery-track');
-      const slides = Array.from(track.children);
-      const nextButton = document.querySelector('.slider-nav.next');
-      const prevButton = document.querySelector('.slider-nav.prev');
-      let currentSlide = 0;
-      
-      // Clone first and last slides for infinite effect
-      const firstClone = slides[0].cloneNode(true);
-      const lastClone = slides[slides.length - 1].cloneNode(true);
-      
-      track.appendChild(firstClone);
-      track.insertBefore(lastClone, slides[0]);
-      
-      // Set initial position
-      track.style.transform = 'translateX(-100%)';
-      
-      // Handle next slide
-      function nextSlide() {
-        if (currentSlide >= slides.length - 1) return;
-        currentSlide++;
-        track.style.transition = 'transform 0.5s ease';
-        track.style.transform = `translateX(calc(-100% * ${currentSlide + 1}))`;
-        
-        if (currentSlide === slides.length - 1) {
-          setTimeout(() => {
-            track.style.transition = 'none';
-            currentSlide = 0;
-            track.style.transform = 'translateX(-100%)';
-          }, 500);
-        }
-      }
-      
-      // Handle previous slide
-      function prevSlide() {
-        if (currentSlide <= 0) return;
-        currentSlide--;
-        track.style.transition = 'transform 0.5s ease';
-        track.style.transform = `translateX(calc(-100% * ${currentSlide + 1}))`;
-        
-        if (currentSlide === 0) {
-          setTimeout(() => {
-            track.style.transition = 'none';
-            currentSlide = slides.length - 2;
-            track.style.transform = `translateX(calc(-100% * ${slides.length - 1}))`;
-          }, 500);
-        }
-      }
-      
-      // Auto-advance slides
-      let slideInterval = setInterval(nextSlide, 5000);
-      
-      // Pause on hover
-      const slider = document.querySelector('.gallery-slider');
-      slider.addEventListener('mouseenter', () => clearInterval(slideInterval));
-      slider.addEventListener('mouseleave', () => {
-        clearInterval(slideInterval);
-        slideInterval = setInterval(nextSlide, 5000);
-      });
-      
-      // Navigation buttons
-      nextButton.addEventListener('click', () => {
-        clearInterval(slideInterval);
-        nextSlide();
-        slideInterval = setInterval(nextSlide, 5000);
-      });
-      
-      prevButton.addEventListener('click', () => {
-        clearInterval(slideInterval);
-        prevSlide();
-        slideInterval = setInterval(nextSlide, 5000);
-      });
-      
-      // Keyboard navigation
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight') {
-          clearInterval(slideInterval);
-          nextSlide();
-          slideInterval = setInterval(nextSlide, 5000);
-        } else if (e.key === 'ArrowLeft') {
-          clearInterval(slideInterval);
-          prevSlide();
-          slideInterval = setInterval(nextSlide, 5000);
-        }
-      });
-    });
-  </script>
-
-  <section class="sponsors" id="sponsor">
-    <h2>Our Valued Sponsors</h2>
-    
-    <div class="sponsor-grid">
-      <!-- Platinum Sponsor -->
-      <div class="sponsor-card" style="text-align: center; background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 15px; backdrop-filter: blur(5px);">
-        <div class="sponsor-logo">
-          <img src="assets/committee/Sagar .JPG" alt="Sagar - Platinum Sponsor" loading="lazy" decoding="async" style="width: 150px; height: 150px; object-fit: cover; border-radius: 10px; border: 3px solid #e5e4e2;">
-        </div>
-        <div class="sponsor-info">
-          <h3 style="color: #00e0ff; margin: 10px 0 5px;">Vidya Sagar</h3>
+          <article class="card about-card reveal">
+            <h3><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Venue &amp; Highlights</h3>
+            <ul class="about-list">
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>DVP Cricket Ground (1000+ Seating Capacity)</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>Separate Team Tents, Food Court &amp; Parking</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>Competitive Matches &amp; Festival Celebration Vibes</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>Play with Passion, Respect Players &amp; Follow Rules</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>Organiser Contact: +91 6380632525</span></li>
+            </ul>
+          </article>
         </div>
       </div>
-      <div class="sponsor-card" style="text-align: center; background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 15px; backdrop-filter: blur(5px);">
-        <div class="sponsor-logo">
-          <img src="assets/committee/Satish.jpg" alt="Sagar - Platinum Sponsor" loading="lazy" decoding="async" style="width: 150px; height: 150px; object-fit: cover; border-radius: 10px; border: 3px solid #e5e4e2;">
-        </div>
-        <div class="sponsor-info">
-          <h3 style="color: #00e0ff; margin: 10px 0 5px;">Satish</h3>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Umpires Section -->
-  <section class="umpires-section" id="umpires">
-      <div class="section-header" style="position: relative; margin-bottom: 40px; padding: 0 20px;">
-        <div class="section-title-container" style="position: relative; display: flex; flex-direction: column; align-items: center;">
-          <div style="display: flex; align-items: center; justify-content: center; width: 100%; position: relative; z-index: 2; padding: 0 20px;">
-          <h2 style="margin: 0 25px; font-size: 2.8rem; font-weight: 700; letter-spacing: 1px; background: linear-gradient(90deg, #00e0ff, #ffffff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);">
-            Our <span class="highlight" style="background: linear-gradient(90deg, #00e0ff, #00a8ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; position: relative;">Umpires</span>
-          </h2>
+  <!-- 8. Footer (Dark) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <picture>
+              <source srcset="assets/img/dvp.webp" type="image/webp" />
+              <img src="assets/img/dvp.jpg" alt="DVP Cricket Logo" width="1080" height="1079" loading="lazy" decoding="async" />
+            </picture>
+            <h3>DVP Cricket 2027</h3>
+          </div>
+          <p>Devudu Vellam Palli T10 Cricket League — bringing village cricket communities together with competitive T10 action.</p>
+          <div class="social-links">
+            <a href="https://www.youtube.com/@Dvptournament" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+              <i class="fab fa-youtube" aria-hidden="true"></i>
+            </a>
+            <a href="https://wa.me/918247219272" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            </a>
           </div>
         </div>
-        <div style="width: 100%; max-width: 500px; height: 3px; background: linear-gradient(90deg, transparent, #00e0ff, #00a8ff, #00e0ff, transparent); margin: 15px auto 0; border-radius: 3px; box-shadow: 0 0 15px rgba(0, 224, 255, 0.4);"></div>
+
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <p><i class="fas fa-phone-alt" aria-hidden="true"></i> <a href="tel:+916380632525">+91 6380632525 (Organiser)</a></p>
+          <p><i class="fas fa-phone-alt" aria-hidden="true"></i> <a href="tel:+918247219272">+91 8247219272</a></p>
+          <p><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:admin@dvpcricket.com">admin@dvpcricket.com</a></p>
+          <p>
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            <a href="https://maps.app.goo.gl/yvJ8jQS2cjpoDDmS9" target="_blank" rel="noopener noreferrer">DVP Ground, Devudu Vellam Palli</a>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="registration.html"><i class="fas fa-chevron-right" aria-hidden="true"></i> Team Registration</a></li>
+            <li><a href="fixtures.html"><i class="fas fa-chevron-right" aria-hidden="true"></i> Match Schedule</a></li>
+            <li><a href="achievements.html"><i class="fas fa-chevron-right" aria-hidden="true"></i> Session Stars</a></li>
+            <li><a href="#about"><i class="fas fa-chevron-right" aria-hidden="true"></i> Tournament Details</a></li>
+            <li><a href="#sponsor"><i class="fas fa-chevron-right" aria-hidden="true"></i> Become a Sponsor</a></li>
+            <li><a href="#history"><i class="fas fa-chevron-right" aria-hidden="true"></i> Photo Gallery</a></li>
+            <li><a href="#history"><i class="fas fa-chevron-right" aria-hidden="true"></i> Past Winners</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2027 DVP T10 Cricket Tournament. All rights reserved.</p>
       </div>
     </div>
-    
-    <div class="umpires-grid">
-      <div class="umpire-profile">
-        <div class="umpire-photo">
-          <img src="assets/umpires/B.siva.jpg" alt="Siva" loading="lazy">
-        </div>
-        <h3>Siva</h3>
-      </div>
-      
-      <div class="umpire-profile">
-        <div class="umpire-photo">
-          <img src="assets/umpires/Anil.jpg" alt="Anil" loading="lazy">
-        </div>
-        <h3>Anil</h3>
-      </div>
-      
-      <div class="umpire-profile">
-        <div class="umpire-photo">
-          <img src="assets/umpires/SathishK.jpg" alt="Sathish" loading="lazy">
-        </div>
-        <h3>Satish</h3>
-      </div>
-      
-      <div class="umpire-profile">
-        <div class="umpire-photo">
-          <img src="assets/umpires/PT.jpg" alt="Venky" loading="lazy">
-        </div>
-        <h3>Venky</h3>
-      </div>
-      <div class="umpire-profile">
-        <div class="umpire-photo">
-          <img src="assets/umpires/Sanjay.jpg" alt="Sanjay" loading="lazy">
-        </div>
-        <h3>Sanjay</h3>
-      </div>
-    </div>
-  </section>
-  
-  <style>
-    /* Umpires Section */
-    @keyframes float {
-      0% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-      100% { transform: translateY(0); }
-    }
-
-    .umpires-section {
-      padding: 60px 20px 80px;
-      background: linear-gradient(135deg, #0a192f 0%, #1a1a2e 100%);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .umpires-section .section-header h2 {
-      font-size: 2.5rem;
-      margin: 0;
-      color: #fff;
-      position: relative;
-      display: inline-block;
-      padding: 0 20px;
-      background: linear-gradient(135deg, #0a192f 0%, #1a1a2e 100%);
-      z-index: 2;
-    }
-    
-    .umpires-section .section-header h2::after {
-      content: '';
-      position: absolute;
-      bottom: -15px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 80px;
-      height: 3px;
-      background: #00e0ff;
-      border-radius: 3px;
-    }
-    
-    .umpires-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 40px;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-    
-    .umpire-profile {
-      text-align: center;
-      transition: transform 0.3s ease;
-    }
-    
-    .umpire-profile:hover {
-      transform: translateY(-10px);
-    }
-    
-    .umpire-photo {
-      width: 160px;
-      height: 160px;
-      margin: 0 auto 15px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 4px solid rgba(0, 224, 255, 0.3);
-      transition: all 0.3s ease;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    }
-    
-    .umpire-profile:hover .umpire-photo {
-      border-color: #00e0ff;
-      box-shadow: 0 15px 40px rgba(0, 224, 255, 0.3);
-    }
-    
-    .umpire-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-    
-    .umpire-profile:hover .umpire-photo img {
-      transform: scale(1.1);
-    }
-    
-    .umpire-profile h3 {
-      color: #fff;
-      font-size: 1.3rem;
-      margin: 10px 0 0;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-    }
-    
-    @media (max-width: 768px) {
-      .umpires-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-      }
-      
-      .umpire-photo {
-        width: 140px;
-        height: 140px;
-      }
-    }
-    
-    @media (max-width: 768px) {
-      .umpires-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-        max-width: 100%;
-        padding: 0 15px;
-      }
-      
-      .umpire-profile {
-        margin: 0 auto;
-        max-width: 150px;
-      }
-      
-      .umpire-photo {
-        width: 100px;
-        height: 100px;
-      }
-    }
-    
-    @media (max-width: 480px) {
-      .umpires-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-      }
-      
-      .umpire-profile {
-        max-width: 140px;
-      }
-      
-      .umpire-photo {
-        width: 90px;
-        height: 90px;
-      }
-      
-      .umpires-section .section-header h2 {
-        font-size: 2rem;
-        margin-bottom: 25px;
-      }
-      
-      .umpire-photo {
-        width: 130px;
-        height: 130px;
-      }
-    }
-  </style>
-  
-  <style>
-    /* Umpires Section Styling */
-    .umpires-section {
-      padding: 80px 20px;
-      background: linear-gradient(135deg, #0a192f 0%, #1a1a2e 100%);
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .umpires-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 30px;
-      max-width: 1200px;
-      margin: 50px auto 0;
-      position: relative;
-      z-index: 1;
-    }
-    
-    .umpire-card {
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 15px;
-      overflow: hidden;
-      transition: all 0.3s ease;
-      border: 1px solid rgba(0, 224, 255, 0.1);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    }
-    
-    .umpire-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 15px 35px rgba(0, 224, 255, 0.1);
-      border-color: rgba(0, 224, 255, 0.3);
-    }
-    
-    .umpire-img-container {
-      position: relative;
-      width: 100%;
-      height: 280px;
-      overflow: hidden;
-    }
-    
-    .umpire-img-container img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-    
-    .umpire-card:hover .umpire-img-container img {
-      transform: scale(1.05);
-    }
-    
-    .umpire-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.8) 100%);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: 20px;
-    }
-    
-    .umpire-badge {
-      background: rgba(0, 224, 255, 0.9);
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      transform: translateY(30px);
-      transition: all 0.3s ease;
-      box-shadow: 0 5px 15px rgba(0, 224, 255, 0.3);
-    }
-    
-    .umpire-card:hover .umpire-badge {
-      transform: translateY(0);
-    }
-    
-    .umpire-info {
-      padding: 25px 20px;
-      text-align: center;
-    }
-    
-    .umpire-info h3 {
-      color: #fff;
-      font-size: 1.5rem;
-      margin: 0 0 8px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-    }
-    
-    .umpire-role {
-      color: #00e0ff;
-      margin: 0;
-      font-size: 1.1rem;
-      font-weight: 500;
-      letter-spacing: 0.3px;
-    }
-    
-    .umpires-cta {
-      max-width: 700px;
-      margin: 50px auto 0;
-      text-align: center;
-      color: #ccc;
-      line-height: 1.6;
-      font-size: 1.1rem;
-      position: relative;
-      z-index: 1;
-    }
-    
-    @media (max-width: 768px) {
-      .umpires-container {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-      }
-      
-      .umpire-img-container {
-        height: 220px;
-      }
-    }
-    
-    @media (max-width: 480px) {
-      .umpires-container {
-        grid-template-columns: 1fr;
-        max-width: 300px;
-      }
-    }
-  </style>
-
-  <!-- Committee Section -->
-  <section class="committee" id="Committee">
-    <h2>Our Committee Members</h2>
-    <div class="committee-grid">
-      <!-- Secretary -->
-      <div class="committee-card">
-        <div class="member-photo">
-          <img src="assets/committee/Siva.jpg" alt="Secretary Photo">
-        </div>
-        <div class="member-info">
-          <h3>Siva</h3>
-        </div>
-      </div> 
-
-      <div class="committee-card">
-        <div class="member-photo">
-          <img src="assets/committee/paresh.jpg" alt="Secretary Photo">
-        </div>
-        <div class="member-info">
-          <h3>Paresh</h3>
-        </div>
-      </div>
-
-      <div class="committee-card">
-        <div class="member-photo">
-          <img src="assets/committee/koti.jpg" alt="Secretary Photo">
-        </div>
-        <div class="member-info">
-          <h3>Koti</h3>
-        </div>
-      </div>
-
-      <div class="committee-card">
-        <div class="member-photo">
-          <img src="assets/committee/sandeep.jpg" alt="Secretary Photo">
-        </div>
-        <div class="member-info">
-          <h3>Sandeep</h3>
-        </div>
-      </div>
-
-      <div class="committee-card">
-        <div class="member-photo">
-          <img src="assets/committee/Vinod1.jpg" alt="Secretary Photo">
-        </div>
-        <div class="member-info">
-          <h3>Vinod</h3>
-        </div>
-      </div>
-
-      <!-- Treasurer -->
-      <div class="committee-card">
-        <div class="member-photo">
-          <img src="assets/committee/balu.jpg" alt="Treasurer Photo">
-        </div>
-        <div class="member-info">
-          <h3>Balu</h3>
-        </div>
-      </div>
-
-      <!-- Technical Head -->
-      <div class="committee-card">
-        <div class="member-photo">
-          <img src="assets/committee/vishnu.png" alt="Technical Head Photo">
-        </div>
-        <div class="member-info">
-          <h3>Vishnu</h3>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Registration Section -->
-
-  <!-- About Section -->
-  <section class="about" id="about">
-    <h2>About The Tournament</h2>
-    <div class="about-container">
-      <div class="about-card tournament-info">
-        <div class="about-icon">🏆</div>
-        <h3>Tournament Details</h3>
-        <ul>
-          <li>Tournament Duration: January 10 - 19, 2026</li>
-          <li>Format: T10 Cricket</li>
-          <li>Total Teams: 40</li>
-          <li>Prize Pool: ₹50,000</li>
-          <li>Matches per Day: 4</li>
-        </ul>
-      </div>
-
-      <div class="about-card rules">
-        <div class="about-icon">📋</div>
-        <h3>Key Rules</h3>
-        <ul>
-          <li>10 overs per innings</li>
-          <li>2 overs max per bowler</li>
-          <li>Power Play: First 3 overs</li>
-          <li>umpires decision final</li>
-          <li>ICC Standard Rules Apply</li>
-        </ul>
-      </div>
-
-      <div class="about-card venue">
-        <div class="about-icon">📍</div>
-        <h3>Venue Information</h3>
-        <ul>
-          <li>DVP Cricket Ground</li>
-          <li>Seating Capacity: 1000+</li>
-          <li>Separate Tents for Teams</li>
-          <li>Live Streaming Available</li>
-          <li>Food Court & Parking Available</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <style>
-    footer {
-      background: #0a192f;
-      color: #fff;
-      padding: 40px 20px 20px;
-      position: relative;
-    }
-
-    .footer-content {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .footer-section {
-      flex: 1;
-      min-width: 200px;
-      margin-bottom: 20px;
-    }
-
-    .footer-section h4 {
-      color: #00e0ff;
-      font-size: 1.2rem;
-      margin-bottom: 15px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #00e0ff;
-      display: inline-block;
-    }
-
-    .footer-section p {
-      margin: 10px 0;
-      color: #b3c6d9;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .footer-section a {
-      color: #b3c6d9;
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-
-    .footer-section a:hover {
-      color: #00e0ff;
-    }
-
-    footer > p {
-      text-align: center;
-      margin-top: 30px;
-      padding-top: 15px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      color: #8a9fb5;
-      font-size: 0.9rem;
-    }
-
-    .social-links {
-      display: flex;
-      gap: 12px;
-      margin-top: 15px;
-    }
-
-    .social-links a {
-      color: #b3c6d9;
-      font-size: 1.2rem;
-      transition: color 0.3s ease;
-    }
-
-    .social-links a:hover {
-      color: #00e0ff;
-    }
-
-    @media (max-width: 768px) {
-      .footer-content {
-        flex-direction: column;
-        gap: 25px;
-        text-align: center;
-      }
-      
-      .footer-section {
-        width: 100%;
-      }
-      
-      .footer-section p {
-        justify-content: center;
-      }
-      
-      .social-links {
-        justify-content: center;
-      }
-    }
-  </style>
-
-  <footer>
-    <div class="footer-content">
-      <div class="footer-section">
-        <h4>Contact Us</h4>
-        <p><span>📱</span> +91 8247219272</p>
-        <p><span>📧</span> admin@dvpcricket.com</p>
-        <p><span>📍</span> <a href="https://maps.app.goo.gl/yvJ8jQS2cjpoDDmS9" target="_blank" rel="noopener noreferrer">DVP Ground, Devudu Vellam Palli</a></p>
-        
-        <div class="social-links">
-          <a href="https://www.youtube.com/@Dvptournament" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-            <i class="fab fa-youtube"></i>
-          </a>
-<a href="https://wa.me/918247219272" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-            <i class="fab fa-whatsapp"></i>
-          </a>
-        </div>
-      </div>
-      
-      <div class="footer-section">
-        <h4>Quick Links</h4>
-        <p><a href="#registration">Register Now</a></p>
-        <p><a href="#about">Tournament Details</a></p>
-        <p><a href="#sponsor">Become a Sponsor</a></p>
-        <p><a href="#gallery">Photo Gallery</a></p>
-        <p><a href="#history">Past Winners</a></p>
-      </div>
-      
-    </div>
-    
-    <p>&copy; 2026 DVP T10 Cricket Tournament. All rights reserved.</p>
   </footer>
-  
-  <!-- Font Awesome for social icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- Lightbox Modal for Gallery -->
+  <div id="galleryLightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Tournament Photo Lightbox">
+    <button type="button" class="lightbox-close" aria-label="Close photo viewer">
+      <i class="fas fa-times" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="lightbox-nav prev" aria-label="Previous photo">
+      <i class="fas fa-chevron-left" aria-hidden="true"></i>
+    </button>
+    <div class="lightbox-dialog">
+      <img src="assets/2026/p1.jpg" alt="" class="lightbox-img" />
+      <p class="lightbox-caption"></p>
+    </div>
+    <button type="button" class="lightbox-nav next" aria-label="Next photo">
+      <i class="fas fa-chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
 
   <!-- Scroll To Top Button -->
-  <div class="scroll-top">
-    <svg width="20" height="20" viewBox="0 0 24 24">
-      <path fill="#000" d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
-    </svg>
-  </div>
-
-  <!-- Enhanced Scripts -->
-  <script>
-    document.querySelector('.menu-toggle').addEventListener('click', () => {
-      document.querySelector('nav ul').classList.toggle('active');
-    });
-
-    // Loading Spinner
-    window.addEventListener('load', () => {
-      document.querySelector('.loader').classList.add('hidden');
-    });
-
-    // Scroll To Top
-    window.addEventListener('scroll', () => {
-      const scrollBtn = document.querySelector('.scroll-top');
-      if (window.scrollY > 500) {
-        scrollBtn.classList.add('visible');
-      } else {
-        scrollBtn.classList.remove('visible');
-      }
-    });
-
-    document.querySelector('.scroll-top').addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // Countdown Timer
-    function updateCountdown() {
-      const tournamentDate = new Date('January 10, 2026 00:00:00').getTime();
-      const now = new Date().getTime();
-      const distance = tournamentDate - now;
-
-      document.getElementById('days').textContent = Math.floor(distance / (1000 * 60 * 60 * 24));
-      document.getElementById('hours').textContent = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      document.getElementById('minutes').textContent = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      document.getElementById('seconds').textContent = Math.floor((distance % (1000 * 60)) / 1000);
-    }
-
-    setInterval(updateCountdown, 1000);
-    updateCountdown();
-
-    // Improved Slideshow Script
-    (function() {
-      const slides = document.querySelectorAll('.slide-img');
-      const prevBtn = document.querySelector('.slide-prev');
-      const nextBtn = document.querySelector('.slide-next');
-      let current = 0, timer = null, paused = false;
-
-      function showSlide(idx) {
-        slides.forEach((img, i) => {
-          img.classList.toggle('active', i === idx);
-        });
-        current = idx;
-      }
-      function nextSlide() {
-        showSlide((current + 1) % slides.length);
-      }
-      function prevSlide() {
-        showSlide((current - 1 + slides.length) % slides.length);
-      }
-      function startAuto() {
-        if (timer) clearInterval(timer);
-        timer = setInterval(() => { if (!paused) nextSlide(); }, 4000);
-      }
-      // Pause on hover/focus
-      const slideshow = document.querySelector('.history-slideshow');
-      if (slideshow) {
-        slideshow.addEventListener('mouseenter', () => paused = true);
-        slideshow.addEventListener('mouseleave', () => paused = false);
-        slideshow.addEventListener('focusin', () => paused = true);
-        slideshow.addEventListener('focusout', () => paused = false);
-
-        // Keyboard navigation
-        slideshow.addEventListener('keydown', e => {
-          if (e.key === 'ArrowLeft') { prevSlide(); e.preventDefault(); }
-          if (e.key === 'ArrowRight') { nextSlide(); e.preventDefault(); }
-        });
-      }
-
-      prevBtn.onclick = prevSlide;
-      nextBtn.onclick = nextSlide;
-
-      showSlide(0);
-      startAuto();
-    })();
-  </script>
+  <button type="button" class="scroll-top" aria-label="Scroll to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
 </body>
 </html>

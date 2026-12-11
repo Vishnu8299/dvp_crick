@@ -1,1444 +1,1077 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <meta name="description" content="DVP Cricket Tournament 2026 - Tournament Achievements">
-  <meta name="theme-color" content="#ff4d4d">
-  <link rel="icon" type="image/png" href="assets/img/dvp.jpg"/>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"></noscript>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0B3D2E" />
+  <meta name="description" content="DVP Cricket Tournament 2027 - Session Stars &amp; Tournament Achievements: Top Batsmen and Top Bowlers across Sessions 1, 2, 3, and 4." />
+  <meta name="keywords" content="DVP cricket achievements, session stars, top batsmen, top bowlers, T10 cricket stats" />
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tournament Achievements - DVP Cricket" />
+  <meta property="og:description" content="Session Stars leaderboard featuring Top 5 Batsmen and Top 5 Bowlers across Sessions 1, 2, 3, and 4." />
+  <meta property="og:image" content="assets/img/dvp.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tournament Achievements - DVP Cricket" />
+  <meta name="twitter:description" content="Session Stars leaderboard featuring Top Batsmen and Top Bowlers." />
+  <meta name="twitter:image" content="assets/img/dvp.jpg" />
+
+  <link rel="icon" type="image/jpeg" href="assets/img/dvp.jpg" />
+  <link rel="apple-touch-icon" href="assets/img/dvp.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+
   <title>Tournament Achievements - DVP Cricket</title>
-    <style>
-        /* Modern CSS Reset */
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        /* Smooth Scrolling */
-        html {
-            scroll-behavior: smooth;
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.03); }
-            100% { transform: scale(1); }
-        }
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        :root {
-            /* Modern Color Palette */
-            --primary: #ff4757;
-            --primary-light: #ff6b81;
-            --secondary: #1e293b;
-            --accent: #ffd32a;
-            --dark: #0f172a;
-            --light: #f8fafc;
-            --success: #2ed573;
-            
-            /* Gradients */
-            --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-light));
-            --gradient-dark: linear-gradient(135deg, var(--secondary), var(--dark));
-            
-            /* Typography */
-            --font-main: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            
-            /* Spacing */
-            --space-xs: 0.5rem;
-            --space-sm: 1rem;
-            --space-md: 1.5rem;
-            --space-lg: 2rem;
-            --space-xl: 3rem;
-            
-            /* Shadows */
-            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
-            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            
-            /* Border Radius */
-            --radius-sm: 0.5rem;
-            --radius-md: 1rem;
-            --radius-lg: 1.5rem;
-            --radius-full: 9999px;
-            
-            /* Transitions */
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            
-            /* Layout */
-            --max-width: 1200px;
-            --header-height: 80px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        body {
-            background: var(--gradient-dark);
-            background-attachment: fixed;
-            color: var(--light);
-            font-family: var(--font-main);
-            line-height: 1.7;
-            min-height: 100vh;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29-22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ff4d4d' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E"), 
-                        linear-gradient(-45deg, rgba(26, 26, 46, 0.95), rgba(22, 33, 62, 0.9));
-            z-index: -1;
-            backdrop-filter: blur(3px);
-        }
-
-        .container {
-            width: 100%;
-            max-width: var(--max-width);
-            margin: 0 auto;
-            padding: var(--space-xl) var(--space-md);
-            position: relative;
-            z-index: 1;
-            animation: fadeIn 0.8s var(--transition);
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: var(--space-xl);
-            padding: var(--space-lg);
-            position: relative;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: var(--radius-lg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            box-shadow: var(--shadow-lg);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transform: translateY(0);
-            transition: var(--transition);
-            overflow: hidden;
-        }
-        
-        header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: var(--gradient-primary);
-        }
-        
-        header:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
-        }
-
-        h1 {
-            color: var(--light);
-            margin: 0 0 var(--space-sm);
-            font-size: 2.75rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            position: relative;
-            display: inline-block;
-            background: var(--gradient-primary);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 4px 20px rgba(255, 71, 87, 0.2);
-            line-height: 1.2;
-        }
-        
-        h1::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background: var(--gradient-primary);
-            border-radius: 2px;
-        }
-        
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2rem;
-                padding: 0 20px 10px;
-            }
-        }
-
-        h1:after {
-            content: '';
-            position: absolute;
-            width: 80px;
-            height: 3px;
-            background: var(--primary-color);
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            border-radius: 3px;
-            box-shadow: 0 0 10px var(--primary-color);
-        }
-
-        .section-title {
-            text-align: center;
-            color: var(--primary-color);
-            margin: 60px 0 40px;
-            font-size: 2.2rem;
-            position: relative;
-            display: inline-block;
-            left: 50%;
-            transform: translateX(-50%);
-            padding: 0 30px 15px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 700;
-            text-shadow: 0 0 10px rgba(0, 224, 255, 0.5);
-        }
-
-        .section-title:after {
-            content: '';
-            position: absolute;
-            width: 60px;
-            height: 3px;
-            background-color: var(--accent-color);
-            bottom: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .stats-table {
-            width: 100%;
-            max-width: 1000px;
-            margin: 30px auto 0;
-            border-collapse: separate;
-            border-spacing: 0;
-            background: rgba(10, 25, 47, 0.7);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(0, 224, 255, 0.2);
-        }
-        
-        .stats-table th, 
-        .stats-table td {
-            padding: 15px;
-            text-align: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-        
-        .stats-table th {
-            background: rgba(0, 224, 255, 0.1);
-            color: var(--primary-color);
-            font-weight: 600;
-            text-transform: uppercase;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            padding: 18px 10px;
-        }
-        
-        .stats-table tbody tr {
-            transition: all 0.3s ease;
-        }
-        
-        .stats-table tbody tr:hover {
-            background: rgba(0, 224, 255, 0.05);
-        }
-        
-        .stats-table tbody tr:last-child td {
-            border-bottom: none;
-        }
-        
-        .player-info {
-            display: flex;
-            align-items: center;
-            text-align: left;
-        }
-        
-        .player-rank {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 28px;
-            height: 28px;
-            background: var(--primary-color);
-            color: var(--dark-bg);
-            border-radius: 50%;
-            font-weight: 700;
-            margin-right: 15px;
-            font-size: 0.9rem;
-            flex-shrink: 0;
-        }
-        
-        .player-details {
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .player-name {
-            font-weight: 600;
-            color: var(--primary-color);
-            margin-bottom: 3px;
-            font-size: 1.05rem;
-        }
-        
-        .player-team {
-            font-size: 0.8rem;
-            color: #a0aec0;
-            opacity: 0.9;
-        }
-        
-        .stats-value {
-            font-weight: 600;
-            color: white;
-            font-size: 1.05rem;
-        }
-
-        .player-card {
-            background: var(--card-bg);
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: var(--card-shadow);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(0, 224, 255, 0.2);
-        }
-
-        .player-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-            border-color: var(--primary-color);
-            background: rgba(10, 25, 47, 0.95);
-        }
-
-        .player-header {
-            background: linear-gradient(135deg, rgba(0, 224, 255, 0.2), rgba(10, 25, 47, 0.8));
-            color: white;
-            padding: 25px 20px;
-            position: relative;
-            border-bottom: 2px solid var(--primary-color);
-        }
-
-        .player-rank {
-            position: absolute;
-            top: -15px;
-            right: 20px;
-            background: var(--primary-color);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: var(--dark-bg);
-            box-shadow: 0 4px 15px rgba(0, 224, 255, 0.5);
-            border: 2px solid white;
-            animation: pulse 2s infinite;
-        }
-
-        .player-name {
-            font-size: 1.4rem;
-            margin-bottom: 5px;
-            font-weight: 600;
-            color: var(--primary-color);
-            text-shadow: 0 0 5px rgba(0, 224, 255, 0.3);
-        }
-
-        .player-team {
-            font-size: 1rem;
-            opacity: 0.9;
-            color: #a0aec0;
-        }
-
-        .player-stats {
-            padding: 25px 20px;
-            background: rgba(0, 0, 0, 0.2);
-        }
-
-        .stat-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            margin: 0 -10px;
-            padding: 10px 15px;
-            border-radius: 8px;
-        }
-
-        .stat-row:hover {
-            background: var(--card-hover);
-            transform: translateX(5px);
-        }
-
-        .stat-row:last-child {
-            border-bottom: none;
-        }
-
-        .stat-label {
-            color: #a0aec0;
-            font-weight: 500;
-            font-size: 0.95rem;
-        }
-
-        .stat-value {
-            font-weight: 600;
-            color: white;
-            font-size: 1.05rem;
-        }
-
-        .session-info {
-            text-align: center;
-            margin: 20px auto 30px;
-            padding: 12px 30px;
-            background: linear-gradient(135deg, rgba(0, 224, 255, 0.1), rgba(0, 224, 255, 0.05));
-            border-radius: 50px;
-            font-size: 1.3rem;
-            color: var(--primary-color);
-            font-weight: 600;
-            display: inline-block;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(0, 224, 255, 0.3);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .session-info:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0, 224, 255, 0.2);
-            border-color: var(--primary-color);
-        }
-
-        .session-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin: 20px 0 15px;
-            flex-wrap: wrap;
-        }
-        
-        .session-btn {
-            background: rgba(0, 0, 0, 0.3);
-            color: var(--light);
-            border: 2px solid rgba(255, 71, 87, 0.5);
-            padding: 12px 24px;
-            border-radius: 30px;
-            font-size: 0.95rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-        
-        .session-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--gradient-primary);
-            transform: scaleX(0);
-            transform-origin: right;
-            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            z-index: -1;
-            border-radius: 30px;
-        }
-        
-        .session-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(255, 71, 87, 0.3);
-            border-color: var(--primary);
-        }
-        
-        .session-btn:hover::before {
-            transform: scaleX(1);
-            transform-origin: left;
-        }
-        
-        .session-btn.active {
-            background: var(--gradient-primary);
-            color: white;
-            font-weight: 600;
-            border-color: var(--primary);
-            box-shadow: 0 0 20px rgba(255, 71, 87, 0.6);
-            transform: translateY(-3px);
-        }
-        
-        .session-btn.active::before {
-            transform: scaleX(1);
-        }
-        
-        .session-info {
-            background: rgba(0, 0, 0, 0.3);
-            color: var(--primary-color);
-            padding: 12px 25px;
-            border-radius: 30px;
-            display: inline-block;
-            margin: 15px 0 30px;
-            font-size: 1.1rem;
-            font-weight: 500;
-            border: 1px solid rgba(0, 224, 255, 0.3);
-            transition: all 0.3s ease;
-        }
-
-        /* Tablet Styles */
-        @media (max-width: 992px) {
-            .stats-table {
-                margin: 25px 10px 0;
-                width: calc(100% - 20px);
-                font-size: 0.95rem;
-            }
-            
-            .container {
-                padding: 70px 10px 30px;
-            }
-            
-            h1 {
-                font-size: 2rem;
-                padding: 0 15px 10px;
-            }
-            
-            .section-title {
-                font-size: 1.6rem;
-                margin: 35px 0 25px;
-                padding: 0 15px 10px;
-            }
-            
-            .stats-table th, 
-            .stats-table td {
-                padding: 12px 8px;
-            }
-        }
-        
-        /* Mobile Styles */
-        @media (max-width: 768px) {
-            .container {
-                padding: 60px 10px 30px;
-            }
-            
-            .session-buttons {
-                gap: 8px;
-                padding: 5px;
-            }
-            
-            .session-btn {
-                padding: 8px 15px;
-                font-size: 0.7rem;
-            }
-            
-            th, td {
-                padding: 12px 10px;
-                font-size: 0.85rem;
-            }
-            
-            .stats-section {
-                padding: 20px 15px;
-                margin-bottom: 25px;
-            }
-            
-            .section-title {
-                font-size: 1.3rem;
-                padding: 12px 15px;
-                gap: 10px;
-            }
-            
-            .section-title i {
-                font-size: 1.2em;
-            }
-            
-            h1 {
-                font-size: 1.6rem;
-                padding: 0 12px 8px;
-                text-align: center;
-            }
-            
-            .section-title {
-                font-size: 1.4rem;
-                margin: 30px 0 20px;
-                padding: 0 12px 8px;
-                text-align: center;
-            }
-            
-            .section-title i {
-                margin: 0 8px !important;
-            }
-            
-            .session-info {
-                font-size: 1rem;
-                padding: 8px 15px;
-                text-align: center;
-                margin: 0 10px 20px;
-                width: calc(100% - 20px);
-                box-sizing: border-box;
-            }
-            
-            .stats-table {
-                margin: 15px 0 0;
-                width: 100%;
-                border-radius: 0;
-                font-size: 0.9rem;
-                border-left: none;
-                border-right: none;
-            }
-            
-            .stats-table th, 
-            .stats-table td {
-                padding: 10px 6px;
-                font-size: 0.85rem;
-            }
-            
-            .player-info {
-                min-width: 150px;
-            }
-            
-            .player-name {
-                font-size: 0.95rem;
-            }
-            
-            .player-team {
-                font-size: 0.75rem;
-            }
-            
-            /* Mobile-specific column visibility */
-            @media (max-width: 480px) {
-                /* Base table styles for mobile */
-                .stats-table {
-                    display: block;
-                    overflow-x: auto;
-                    -webkit-overflow-scrolling: touch;
-                    white-space: nowrap;
-                    font-size: 0.85rem;
-                }
-                
-                /* Hide all columns by default */
-                .stats-table th,
-                .stats-table td {
-                    display: none;
-                }
-                
-                /* Show only essential columns for all tables */
-                .stats-table th:nth-child(1),
-                .stats-table td:nth-child(1),
-                .stats-table th:nth-child(2),
-                .stats-table td:nth-child(2) {
-                    display: table-cell;
-                }
-                
-                /* Specific columns for batting stats */
-                .batting-stats th:nth-child(3),
-                .batting-stats td:nth-child(3),
-                .batting-stats th:nth-child(5),
-                .batting-stats td:nth-child(5) {
-                    display: table-cell;
-                }
-                
-                /* Specific columns for bowling stats */
-                .bowling-stats th:nth-child(3),
-                .bowling-stats td:nth-child(3),
-                .bowling-stats th:nth-child(4),
-                .bowling-stats td:nth-child(4) {
-                    display: table-cell;
-                }
-                
-                /* Adjust column widths for better mobile display */
-                .stats-table th:first-child,
-                .stats-table td:first-child {
-                    min-width: 150px;
-                    position: sticky;
-                    left: 0;
-                    background: rgba(10, 25, 47, 0.9);
-                    z-index: 1;
-                }
-                
-                .stats-table th,
-                .stats-table td {
-                    min-width: 60px;
-                    text-align: center;
-                    padding: 8px 6px;
-                }
-                
-                /* Make player info more compact */
-                .player-info {
-                    min-width: 130px;
-                }
-                
-                .player-name {
-                    font-size: 0.9rem;
-                    margin-bottom: 1px;
-                }
-                
-                .player-team {
-                    font-size: 0.7rem;
-                    opacity: 0.8;
-                }
-            }
-            
-            /* For landscape mode on mobile */
-            @media (max-height: 480px) and (orientation: landscape) {
-                .container {
-                    padding: 50px 5px 15px;
-                }
-                
-                .stats-table {
-                    font-size: 0.8rem;
-                }
-                
-                .stats-table th, 
-                .stats-table td {
-                    padding: 6px 4px;
-                }
-                
-                .player-name {
-                    font-size: 0.85rem;
-                }
-                
-                .player-team {
-                    font-size: 0.7rem;
-                }
-            }
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        @keyframes glow {
-            from {
-                text-shadow: 0 0 5px rgba(0, 224, 255, 0.5);
-            }
-            to {
-                text-shadow: 0 0 20px rgba(0, 224, 255, 0.8);
-            }
-        }
-        
-        /* Add a subtle animation to the page load */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .container {
-            animation: fadeIn 0.8s ease-out;
-        }
-    </style>
+  <script defer src="assets/js/main.js"></script>
 </head>
-<body style="overflow-x: hidden;">
-    <div class="container">
-        <a href="index.html" class="back-button" style="display: inline-flex; align-items: center; color: var(--light); text-decoration: none; margin-bottom: 20px; font-weight: 500; transition: all 0.3s ease; padding: 8px 16px; border-radius: 30px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.1);">
-            <i class="fas fa-arrow-left" style="margin-right: 8px;"></i> Back to Home
-        </a>
-        <h1>Tournament Achievements</h1>
-        
-        <!-- Session Buttons -->
-        <div class="session-buttons">
-            <button class="session-btn active" data-session="1">Session 1</button>
-            <button class="session-btn" data-session="2">Session 2</button>
-            <button class="session-btn" data-session="3">Session 3</button>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Sticky Broadcast Header -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-link">
+        <picture>
+          <source srcset="assets/img/dvp.webp" type="image/webp" />
+          <img src="assets/img/dvp.jpg" alt="DVP Logo" class="brand-logo" width="1080" height="1079" decoding="async" />
+        </picture>
+        <div class="brand-text">
+          <span class="brand-title">Session Stars</span>
+          <span class="brand-sub">DVP T10 Cricket Achievements</span>
         </div>
-        <div class="stats-section" id="batsmen-session-1">
-            <h2 class="section-title">
-                <div class="bat-icon left" style="padding: 4px; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px;">
-                    <img src="assets/img/bat.png" alt="Cricket Bat" style="height: 28px; width: auto;">
-                </div>  
-                Top Batsmen
-                <div class="bat-icon right" style="padding: 4px; display: inline-flex; align-items: center; justify-content: center; margin-left: 10px; transform: scaleX(-1);">
-                    <img src="assets/img/bat.png" alt="Cricket Bat" style="height: 28px; width: auto;">
-                </div>
-            </h2>
-            
-            <table class="stats-table batting-stats">
-            <thead>
-                <tr>
-                    <th>Player</th>
-                    <th>Innings</th>
-                    <th>Runs</th>
-                    <th>Average</th>
-                    <th>Strike Rate</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>
-                        <div class="player-info">
-                            <div class="player-details">
-                                <span class="player-name">Sravan</span>
-                                <span class="player-team">Mitta Vaddi Palli - A</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>4</td>
-                    <td>171</td>
-                    <td>57.00</td>
-                    <td>183.87</td>
-                </tr>
-                <tr>
-                    <td>
-                        <div class="player-info">
-                            <div class="player-details">
-                                <span class="player-name">Kishore B</span>
-                                <span class="player-team">Amuduru</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>4</td>
-                    <td>112</td>
-                    <td>56.00</td>
-                    <td>141.77</td>
-                </tr>
-                <tr>
-                    <td>
-                        <div class="player-info">
-                            <div class="player-details">
-                                <span class="player-name">Venu</span>
-                                <span class="player-team">Velikalu</span>
-                            </div>
-                    </td>
-                    <td>3</td>
-                    <td>105</td>
-                    <td>35.00</td>
-                    <td>166.67</td>
-                </tr>
-                <tr>
-                    <td>
-                        <div class="player-info">
-                            <div class="player-details">
-                                <span class="player-name">Balu</span>
-                                <span class="player-team">Velikalu</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>3</td>
-                    <td>105</td>
-                    <td>35.00</td>
-                    <td>159.09</td>
-                </tr>
-                <tr>
-                    <td>
-                        <div class="player-info">
-                            <div class="player-details">
-                                <span class="player-name">Ramesh</span>
-                                <span class="player-team">D. Vaddipalli - A</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>4</td>
-                    <td>101</td>
-                    <td>33.67</td>
-                    <td>165.57</td>
-                </tr>
-            </tbody>
-            </table>
+      </a>
+
+      <button type="button" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul id="primary-nav" class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fixtures.html">Fixtures</a></li>
+          <li><a href="achievements.html" class="active">Achievements</a></li>
+          <li><a href="registration.html">Registration</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner section--dark">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-eyebrow">Session Stars Leaderboard</span>
+          <h1>Tournament Achievements</h1>
+          <p class="section-subtitle">Top 5 Batsmen and Top 5 Bowlers across Sessions 1, 2, 3, and 4</p>
+          <div class="section-rule"></div>
+        </header>
+      </div>
+    </section>
+
+    <section class="section section--light">
+      <div class="container">
+
+      <!-- Segmented Session Toggle -->
+      <div class="session-toggle-wrap">
+        <div class="segmented-control" role="tablist" aria-label="Tournament Sessions">
+          <button type="button" class="session-btn" role="tab" aria-selected="false" aria-controls="panel-session-1" data-session="1">Session 1</button>
+          <button type="button" class="session-btn" role="tab" aria-selected="false" aria-controls="panel-session-2" data-session="2">Session 2</button>
+          <button type="button" class="session-btn" role="tab" aria-selected="false" aria-controls="panel-session-3" data-session="3">Session 3</button>
+          <button type="button" class="session-btn active" role="tab" aria-selected="true" aria-controls="panel-session-4" data-session="4">Session 4</button>
+        </div>
+      </div>
+
+      <!-- Session 1 Panel -->
+      <section id="panel-session-1" class="stats-panel" role="tabpanel" data-session-panel="1" aria-label="Session 1 Stats" hidden>
+        <div class="card session-result-banner" aria-label="Session 1 Tournament Result">
+          <div class="session-result-item">
+            <div class="session-result-icon" aria-hidden="true"><i class="fas fa-trophy"></i></div>
+            <div>
+              <span class="session-result-label">Session 1 (2023) Winner</span>
+              <div class="session-result-team">D.Vaddipalli</div>
+            </div>
+          </div>
+          <div class="session-result-item">
+            <div class="session-result-icon is-runner" aria-hidden="true"><i class="fas fa-medal"></i></div>
+            <div>
+              <span class="session-result-label">Session 1 (2023) Runner-up</span>
+              <div class="session-result-team">D.Vellampalli</div>
+            </div>
+          </div>
         </div>
 
-        <div class="stats-section" id="bowlers-session-1">
-            <h2 class="section-title" style="margin-top: 80px;">
-            <i class="fas fa-baseball" style="margin-right: 15px;"></i>
-            Top Bowlers
-            <i class="fas fa-baseball" style="margin-left: 15px;"></i>
-        </h2>
-        
-            <table class="stats-table bowling-stats">
-            <thead>
-                <tr>
-                    <th>Player</th>
-                    <th>Innings</th>
-                    <th>Wickets</th>
-                    <th>Economy</th>
-                    <th>Average</th>
-                    <th>Dot Balls</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>
-                        <div class="player-info">
-                            <div class="player-details">
-                                <span class="player-name">Sathish</span>
-                                <span class="player-team">Vembuluru</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>2</td>
-                    <td>7</td>
-                    <td>4.75</td>
-                    <td>2.71</td>
-                    <td>16</td>
-                </tr>
-                <tr>
-                    <td>
-                        <div class="player-info">
-                            <div class="player-details">
-                                <span class="player-name">Prakash</span>
-                                <span class="player-team">Amuduru</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>4</td>
-                    <td>6</td>
-                    <td>5.50</td>
-                    <td>7.33</td>
-                    <td>27</td>
-                </tr>
-                <tr>
-                    <td>
-                        <div class="player-info">
-                            <div class="player-details">
-                                <span class="player-name">Mohan</span>
-                                <span class="player-team">Mitta Vaddi Palli - A</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>4</td>
-                    <td>6</td>
-                    <td>6.12</td>
-                    <td>8.17</td>
-                    <td>24</td>
-                </tr>
-                <tr>
-                    <td>
-                        <div class="player-info">
-                            <div class="player-details">
-                                <span class="player-name">Giri</span>
-                                <span class="player-team">Devudu Vellam Palli - A</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>4</td>
-                    <td>6</td>
-                    <td>6.14</td>
-                    <td>7.17</td>
-                    <td>23</td>
-                </tr>
-                <tr>
-                    <td>
-                        <div class="player-info">
-                            <div class="player-details">
-                                <span class="player-name">Kishore B</span>
-                                <span class="player-team">Amuduru</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>4</td>
-                    <td>6</td>
-                    <td>6.50</td>
-                    <td>8.67</td>
-                    <td>18</td>
-                </tr>
-            </tbody>
-            </table>
-        </div>
-        
-        <!-- Session 2 Content (initially hidden) -->
-        <div class="stats-section" id="batsmen-session-2" style="display: none;">
-            <h2 class="section-title">
-                <div class="bat-icon left" style="padding: 4px; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px;">
-                    <img src="assets/img/bat.png" alt="Cricket Bat" style="height: 28px; width: auto;">
-                </div>  
-                Top Batsmen
-                <div class="bat-icon right" style="padding: 4px; display: inline-flex; align-items: center; justify-content: center; margin-left: 10px; transform: scaleX(-1);">
-                    <img src="assets/img/bat.png" alt="Cricket Bat" style="height: 28px; width: auto;">
-                </div>
-            </h2>
-            
+        <article class="card leaderboard-card">
+          <div class="leaderboard-heading">
+            <picture>
+              <source srcset="assets/img/bat.webp" type="image/webp" />
+              <img src="assets/img/bat.png" alt="Cricket Bat" width="600" height="600" loading="lazy" decoding="async" />
+            </picture>
+            <h2>Top Batsmen</h2>
+            <picture class="bat-flip">
+              <source srcset="assets/img/bat.webp" type="image/webp" />
+              <img src="assets/img/bat.png" alt="" aria-hidden="true" width="600" height="600" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+
+          <div class="table-scroll">
             <table class="stats-table batting-stats">
-                <thead>
-                    <tr>
-                        <th>Player</th>
-                        <th>Inn</th>
-                        <th>Runs</th>
-                        <th>Avg</th>
-                        <th>SR</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">Sravan</span>
-                                    <span class="player-team">Mitta Vaddi Palli - A</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>5</td>
-                        <td>159</td>
-                        <td>39.75</td>
-                        <td>145.87</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">Sai Srinivas</span>
-                                    <span class="player-team">DAKKILI STRIKERS</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>3</td>
-                        <td>95</td>
-                        <td>47.50</td>
-                        <td>153.23</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">Vijay Devarakonda</span>
-                                    <span class="player-team">DAKKILI STRIKERS</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>4</td>
-                        <td>95</td>
-                        <td>47.50</td>
-                        <td>202.13</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">Praveen</span>
-                                    <span class="player-team">Lingasamudhram - A</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>4</td>
-                        <td>93</td>
-                        <td>31.00</td>
-                        <td>169.09</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">Kittu</span>
-                                    <span class="player-team">Lingasamudhram - A</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>4</td>
-                        <td>93</td>
-                        <td>31.00</td>
-                        <td>145.31</td>
-                    </tr>
-                </tbody>
+              <thead>
+                <tr>
+                  <th scope="col">Player</th>
+                  <th scope="col">Inns</th>
+                  <th scope="col">Runs</th>
+                  <th scope="col">Avg</th>
+                  <th scope="col">SR</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="rank-1">
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill" aria-label="Rank 1">1</span>
+                      <div>
+                        <span class="player-name">Sravan</span>
+                        <span class="player-team">Mitta Vaddi Palli - A</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>4</td>
+                  <td class="stat-highlight">171</td>
+                  <td>57.00</td>
+                  <td>183.87</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">2</span>
+                      <div>
+                        <span class="player-name">Kishore B</span>
+                        <span class="player-team">Amuduru</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>4</td>
+                  <td class="stat-highlight">112</td>
+                  <td>56.00</td>
+                  <td>141.77</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">3</span>
+                      <div>
+                        <span class="player-name">Venu</span>
+                        <span class="player-team">Velikalu</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>3</td>
+                  <td class="stat-highlight">105</td>
+                  <td>35.00</td>
+                  <td>166.67</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">4</span>
+                      <div>
+                        <span class="player-name">Balu</span>
+                        <span class="player-team">Velikalu</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>3</td>
+                  <td class="stat-highlight">105</td>
+                  <td>35.00</td>
+                  <td>159.09</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">5</span>
+                      <div>
+                        <span class="player-name">Ramesh</span>
+                        <span class="player-team">D. Vaddipalli - A</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>4</td>
+                  <td class="stat-highlight">101</td>
+                  <td>33.67</td>
+                  <td>165.57</td>
+                </tr>
+              </tbody>
             </table>
-        </div>
-        
-        <div class="stats-section" id="bowlers-session-2" style="display: none;">
-            <h2 class="section-title" style="margin-top: 80px;">
-                <i class="fas fa-baseball" style="margin-right: 15px;"></i>
-                Top Bowlers
-                <i class="fas fa-baseball" style="margin-left: 15px;"></i>
-            </h2>
-            
+          </div>
+        </article>
+
+        <article class="card leaderboard-card">
+          <div class="leaderboard-heading">
+            <i class="fas fa-baseball-ball" aria-hidden="true"></i>
+            <h2>Top Bowlers</h2>
+            <i class="fas fa-baseball-ball" aria-hidden="true"></i>
+          </div>
+
+          <div class="table-scroll">
             <table class="stats-table bowling-stats">
-                <thead>
-                    <tr>
-                        <th>Player</th>
-                        <th>Inn</th>
-                        <th>Wkts</th>
-                        <th>Eco</th>
-                        <th>Avg</th>
-                        <th>Dots</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">Venkata Ranamana</span>
-                                    <span class="player-team">Mitta Vaddi Palli - A</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>5</td>
-                        <td>12</td>
-                        <td>6.75</td>
-                        <td>6.75</td>
-                        <td>36</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">Koti</span>
-                                    <span class="player-team">Lingasamudhram - B</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>3</td>
-                        <td>10</td>
-                        <td>6.83</td>
-                        <td>4.10</td>
-                        <td>16</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">Sravan</span>
-                                    <span class="player-team">Mitta Vaddi Palli - A</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>5</td>
-                        <td>8</td>
-                        <td>6.55</td>
-                        <td>9.00</td>
-                        <td>35</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">Jagadeesh K</span>
-                                    <span class="player-team">Mittapalem Hunters</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>3</td>
-                        <td>7</td>
-                        <td>4.80</td>
-                        <td>3.43</td>
-                        <td>19</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">Malli</span>
-                                    <span class="player-team">Lingasamudhram - A</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>4</td>
-                        <td>6</td>
-                        <td>5.89</td>
-                        <td>8.83</td>
-                        <td>28</td>
-                    </tr>
-                </tbody>
+              <thead>
+                <tr>
+                  <th scope="col">Player</th>
+                  <th scope="col">Inns</th>
+                  <th scope="col">Wkts</th>
+                  <th scope="col">Econ</th>
+                  <th scope="col">Avg</th>
+                  <th scope="col">Dots</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="rank-1">
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill" aria-label="Rank 1">1</span>
+                      <div>
+                        <span class="player-name">Sathish</span>
+                        <span class="player-team">Vembuluru</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>2</td>
+                  <td class="stat-highlight">7</td>
+                  <td>4.75</td>
+                  <td>2.71</td>
+                  <td>16</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">2</span>
+                      <div>
+                        <span class="player-name">Prakash</span>
+                        <span class="player-team">Amuduru</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>4</td>
+                  <td class="stat-highlight">6</td>
+                  <td>5.50</td>
+                  <td>7.33</td>
+                  <td>27</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">3</span>
+                      <div>
+                        <span class="player-name">Mohan</span>
+                        <span class="player-team">Mitta Vaddi Palli - A</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>4</td>
+                  <td class="stat-highlight">6</td>
+                  <td>6.12</td>
+                  <td>8.17</td>
+                  <td>24</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">4</span>
+                      <div>
+                        <span class="player-name">Giri</span>
+                        <span class="player-team">Devudu Vellam Palli - A</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>4</td>
+                  <td class="stat-highlight">6</td>
+                  <td>6.14</td>
+                  <td>7.17</td>
+                  <td>23</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">5</span>
+                      <div>
+                        <span class="player-name">Kishore B</span>
+                        <span class="player-team">Amuduru</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>4</td>
+                  <td class="stat-highlight">6</td>
+                  <td>6.50</td>
+                  <td>8.67</td>
+                  <td>18</td>
+                </tr>
+              </tbody>
             </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- Session 2 Panel -->
+      <section id="panel-session-2" class="stats-panel" role="tabpanel" data-session-panel="2" aria-label="Session 2 Stats" hidden>
+        <div class="card session-result-banner" aria-label="Session 2 Tournament Result">
+          <div class="session-result-item">
+            <div class="session-result-icon" aria-hidden="true"><i class="fas fa-trophy"></i></div>
+            <div>
+              <span class="session-result-label">Session 2 (2024) Winner</span>
+              <div class="session-result-team">Mittavaddipalli</div>
+            </div>
+          </div>
+          <div class="session-result-item">
+            <div class="session-result-icon is-runner" aria-hidden="true"><i class="fas fa-medal"></i></div>
+            <div>
+              <span class="session-result-label">Session 2 (2024) Runner-up</span>
+              <div class="session-result-team">Lingasamudram</div>
+            </div>
+          </div>
         </div>
-        
-        <!-- Session 3 Content (initially hidden) -->
-        <div class="stats-section" id="batsmen-session-3" style="display: none;">
-            <h2 class="section-title">
-                <div class="bat-icon left" style="padding: 4px; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px;">
-                    <img src="assets/img/bat.png" alt="Cricket Bat" style="height: 28px; width: auto;">
-                </div>  
-                Top Batsmen
-                <div class="bat-icon right" style="padding: 4px; display: inline-flex; align-items: center; justify-content: center; margin-left: 10px; transform: scaleX(-1);">
-                    <img src="assets/img/bat.png" alt="Cricket Bat" style="height: 28px; width: auto;">
-                </div>
-            </h2>
-            
+
+        <article class="card leaderboard-card">
+          <div class="leaderboard-heading">
+            <picture>
+              <source srcset="assets/img/bat.webp" type="image/webp" />
+              <img src="assets/img/bat.png" alt="Cricket Bat" width="600" height="600" loading="lazy" decoding="async" />
+            </picture>
+            <h2>Top Batsmen</h2>
+            <picture class="bat-flip">
+              <source srcset="assets/img/bat.webp" type="image/webp" />
+              <img src="assets/img/bat.png" alt="" aria-hidden="true" width="600" height="600" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+
+          <div class="table-scroll">
             <table class="stats-table batting-stats">
-                <thead>
-                    <tr>
-                        <th>Player</th>
-                        <th>Inn</th>
-                        <th>Runs</th>
-                        <th>Avg</th>
-                        <th>SR</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">Srikanth Reddy</span>
-                                    <span class="player-team">Mopuru Raising Stars</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>4</td>
-                        <td>100</td>
-                        <td>33.33</td>
-                        <td>156.25</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">Mahendra Reddy</span>
-                                    <span class="player-team">VELIKALLU Bad Boys - B</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>5</td>
-                        <td>100</td>
-                        <td>25.00</td>
-                        <td>136.99</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">Mari</span>
-                                    <span class="player-team">D. VADDIPALLI - B (TIGERS)</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>2</td>
-                        <td>94</td>
-                        <td>94.00</td>
-                        <td>154.10</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">Sai Srinivas</span>
-                                    <span class="player-team">DAKKILI STRIKERS</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>3</td>
-                        <td>88</td>
-                        <td>-</td>
-                        <td>169.23</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">Mramesh</span>
-                                    <span class="player-team">SANGANAPALLI EAGLES</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>3</td>
-                        <td>78</td>
-                        <td>26.00</td>
-                        <td>150.00</td>
-                    </tr>
-                </tbody>
+              <thead>
+                <tr>
+                  <th scope="col">Player</th>
+                  <th scope="col">Inns</th>
+                  <th scope="col">Runs</th>
+                  <th scope="col">Avg</th>
+                  <th scope="col">SR</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="rank-1">
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill" aria-label="Rank 1">1</span>
+                      <div>
+                        <span class="player-name">Sravan</span>
+                        <span class="player-team">Mitta Vaddi Palli - A</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>5</td>
+                  <td class="stat-highlight">159</td>
+                  <td>39.75</td>
+                  <td>145.87</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">2</span>
+                      <div>
+                        <span class="player-name">Sai Srinivas</span>
+                        <span class="player-team">DAKKILI STRIKERS</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>3</td>
+                  <td class="stat-highlight">95</td>
+                  <td>47.50</td>
+                  <td>153.23</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">3</span>
+                      <div>
+                        <span class="player-name">Vijay Devarakonda</span>
+                        <span class="player-team">DAKKILI STRIKERS</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>4</td>
+                  <td class="stat-highlight">95</td>
+                  <td>47.50</td>
+                  <td>202.13</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">4</span>
+                      <div>
+                        <span class="player-name">Praveen</span>
+                        <span class="player-team">Lingasamudhram - A</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>4</td>
+                  <td class="stat-highlight">93</td>
+                  <td>31.00</td>
+                  <td>169.09</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">5</span>
+                      <div>
+                        <span class="player-name">Kittu</span>
+                        <span class="player-team">Lingasamudhram - A</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>4</td>
+                  <td class="stat-highlight">93</td>
+                  <td>31.00</td>
+                  <td>145.31</td>
+                </tr>
+              </tbody>
             </table>
-        </div>
-        
-        <div class="stats-section" id="bowlers-session-3" style="display: none;">
-            <h2 class="section-title" style="margin-top: 80px;">
-                <i class="fas fa-baseball" style="margin-right: 15px;"></i>
-                Top Bowlers
-                <i class="fas fa-baseball" style="margin-left: 15px;"></i>
-            </h2>
-            
+          </div>
+        </article>
+
+        <article class="card leaderboard-card">
+          <div class="leaderboard-heading">
+            <i class="fas fa-baseball-ball" aria-hidden="true"></i>
+            <h2>Top Bowlers</h2>
+            <i class="fas fa-baseball-ball" aria-hidden="true"></i>
+          </div>
+
+          <div class="table-scroll">
             <table class="stats-table bowling-stats">
-                <thead>
-                    <tr>
-                        <th>Player</th>
-                        <th>Inn</th>
-                        <th>Wkts</th>
-                        <th>Eco</th>
-                        <th>Avg</th>
-                        <th>Dots</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">Sai Srinivas</span>
-                                    <span class="player-team">DAKKILI STRIKERS</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>4</td>
-                        <td>8</td>
-                        <td>5.75</td>
-                        <td>5.75</td>
-                        <td>27</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">Koteswara Rao</span>
-                                    <span class="player-team">Devudu Vellam Palli - A</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>3</td>
-                        <td>7</td>
-                        <td>4.67</td>
-                        <td>4.00</td>
-                        <td>19</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">Y Suneel Reddy</span>
-                                    <span class="player-team">VELIKALLU Bad Boys - B</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>5</td>
-                        <td>7</td>
-                        <td>6.89</td>
-                        <td>8.86</td>
-                        <td>26</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">Vinay</span>
-                                    <span class="player-team">Mopuru Raising Stars</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>3</td>
-                        <td>6</td>
-                        <td>5.83</td>
-                        <td>5.83</td>
-                        <td>15</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="player-info">
-                                <div class="player-details">
-                                    <span class="player-name">J Rajamohan</span>
-                                    <span class="player-team">VELIKALLU Bad Boys - B</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>5</td>
-                        <td>6</td>
-                        <td>9.67</td>
-                        <td>14.50</td>
-                        <td>27</td>
-                    </tr>
-                </tbody>
+              <thead>
+                <tr>
+                  <th scope="col">Player</th>
+                  <th scope="col">Inns</th>
+                  <th scope="col">Wkts</th>
+                  <th scope="col">Econ</th>
+                  <th scope="col">Avg</th>
+                  <th scope="col">Dots</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="rank-1">
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill" aria-label="Rank 1">1</span>
+                      <div>
+                        <span class="player-name">Venkata Ranamana</span>
+                        <span class="player-team">Mitta Vaddi Palli - A</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>5</td>
+                  <td class="stat-highlight">12</td>
+                  <td>6.75</td>
+                  <td>6.75</td>
+                  <td>36</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">2</span>
+                      <div>
+                        <span class="player-name">Koti</span>
+                        <span class="player-team">Lingasamudhram - B</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>3</td>
+                  <td class="stat-highlight">10</td>
+                  <td>6.83</td>
+                  <td>4.10</td>
+                  <td>16</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">3</span>
+                      <div>
+                        <span class="player-name">Sravan</span>
+                        <span class="player-team">Mitta Vaddi Palli - A</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>5</td>
+                  <td class="stat-highlight">8</td>
+                  <td>6.55</td>
+                  <td>9.00</td>
+                  <td>35</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">4</span>
+                      <div>
+                        <span class="player-name">Jagadeesh K</span>
+                        <span class="player-team">Mittapalem Hunters</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>3</td>
+                  <td class="stat-highlight">7</td>
+                  <td>4.80</td>
+                  <td>3.43</td>
+                  <td>19</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">5</span>
+                      <div>
+                        <span class="player-name">Malli</span>
+                        <span class="player-team">Lingasamudhram - A</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>4</td>
+                  <td class="stat-highlight">6</td>
+                  <td>5.89</td>
+                  <td>8.83</td>
+                  <td>28</td>
+                </tr>
+              </tbody>
             </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- Session 3 Panel -->
+      <section id="panel-session-3" class="stats-panel" role="tabpanel" data-session-panel="3" aria-label="Session 3 Stats" hidden>
+        <div class="card session-result-banner" aria-label="Session 3 Tournament Result">
+          <div class="session-result-item">
+            <div class="session-result-icon" aria-hidden="true"><i class="fas fa-trophy"></i></div>
+            <div>
+              <span class="session-result-label">Session 3 (2025) Winner</span>
+              <div class="session-result-team">Mopur</div>
+            </div>
+          </div>
+          <div class="session-result-item">
+            <div class="session-result-icon is-runner" aria-hidden="true"><i class="fas fa-medal"></i></div>
+            <div>
+              <span class="session-result-label">Session 3 (2025) Runner-up</span>
+              <div class="session-result-team">D.Vellampalli</div>
+            </div>
+          </div>
         </div>
+
+        <article class="card leaderboard-card">
+          <div class="leaderboard-heading">
+            <picture>
+              <source srcset="assets/img/bat.webp" type="image/webp" />
+              <img src="assets/img/bat.png" alt="Cricket Bat" width="600" height="600" loading="lazy" decoding="async" />
+            </picture>
+            <h2>Top Batsmen</h2>
+            <picture class="bat-flip">
+              <source srcset="assets/img/bat.webp" type="image/webp" />
+              <img src="assets/img/bat.png" alt="" aria-hidden="true" width="600" height="600" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+
+          <div class="table-scroll">
+            <table class="stats-table batting-stats">
+              <thead>
+                <tr>
+                  <th scope="col">Player</th>
+                  <th scope="col">Inns</th>
+                  <th scope="col">Runs</th>
+                  <th scope="col">Avg</th>
+                  <th scope="col">SR</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="rank-1">
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill" aria-label="Rank 1">1</span>
+                      <div>
+                        <span class="player-name">Srikanth Reddy</span>
+                        <span class="player-team">Mopuru Raising Stars</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>4</td>
+                  <td class="stat-highlight">100</td>
+                  <td>33.33</td>
+                  <td>156.25</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">2</span>
+                      <div>
+                        <span class="player-name">Mahendra Reddy</span>
+                        <span class="player-team">VELIKALLU Bad Boys - B</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>5</td>
+                  <td class="stat-highlight">100</td>
+                  <td>25.00</td>
+                  <td>136.99</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">3</span>
+                      <div>
+                        <span class="player-name">Mari</span>
+                        <span class="player-team">D. VADDIPALLI - B (TIGERS)</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>2</td>
+                  <td class="stat-highlight">94</td>
+                  <td>94.00</td>
+                  <td>154.10</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">4</span>
+                      <div>
+                        <span class="player-name">Sai Srinivas</span>
+                        <span class="player-team">DAKKILI STRIKERS</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>3</td>
+                  <td class="stat-highlight">88</td>
+                  <td>-</td>
+                  <td>169.23</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">5</span>
+                      <div>
+                        <span class="player-name">Mramesh</span>
+                        <span class="player-team">SANGANAPALLI EAGLES</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>3</td>
+                  <td class="stat-highlight">78</td>
+                  <td>26.00</td>
+                  <td>150.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card leaderboard-card">
+          <div class="leaderboard-heading">
+            <i class="fas fa-baseball-ball" aria-hidden="true"></i>
+            <h2>Top Bowlers</h2>
+            <i class="fas fa-baseball-ball" aria-hidden="true"></i>
+          </div>
+
+          <div class="table-scroll">
+            <table class="stats-table bowling-stats">
+              <thead>
+                <tr>
+                  <th scope="col">Player</th>
+                  <th scope="col">Inns</th>
+                  <th scope="col">Wkts</th>
+                  <th scope="col">Econ</th>
+                  <th scope="col">Avg</th>
+                  <th scope="col">Dots</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="rank-1">
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill" aria-label="Rank 1">1</span>
+                      <div>
+                        <span class="player-name">Sai Srinivas</span>
+                        <span class="player-team">DAKKILI STRIKERS</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>4</td>
+                  <td class="stat-highlight">8</td>
+                  <td>5.75</td>
+                  <td>5.75</td>
+                  <td>27</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">2</span>
+                      <div>
+                        <span class="player-name">Koteswara Rao</span>
+                        <span class="player-team">Devudu Vellam Palli - A</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>3</td>
+                  <td class="stat-highlight">7</td>
+                  <td>4.67</td>
+                  <td>4.00</td>
+                  <td>19</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">3</span>
+                      <div>
+                        <span class="player-name">Y Suneel Reddy</span>
+                        <span class="player-team">VELIKALLU Bad Boys - B</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>5</td>
+                  <td class="stat-highlight">7</td>
+                  <td>6.89</td>
+                  <td>8.86</td>
+                  <td>26</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">4</span>
+                      <div>
+                        <span class="player-name">Vinay</span>
+                        <span class="player-team">Mopuru Raising Stars</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>3</td>
+                  <td class="stat-highlight">6</td>
+                  <td>5.83</td>
+                  <td>5.83</td>
+                  <td>15</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">5</span>
+                      <div>
+                        <span class="player-name">J Rajamohan</span>
+                        <span class="player-team">VELIKALLU Bad Boys - B</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>5</td>
+                  <td class="stat-highlight">6</td>
+                  <td>9.67</td>
+                  <td>14.50</td>
+                  <td>27</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- Session 4 (2K26) Panel -->
+      <section id="panel-session-4" class="stats-panel is-active" role="tabpanel" data-session-panel="4" aria-label="Session 4 Stats">
+        <div class="card session-result-banner" aria-label="Session 4 Tournament Result">
+          <div class="session-result-item">
+            <div class="session-result-icon" aria-hidden="true"><i class="fas fa-trophy"></i></div>
+            <div>
+              <span class="session-result-label">Session 4 (2026) Winner</span>
+              <div class="session-result-team">Lingasamudhram - A</div>
+            </div>
+          </div>
+          <div class="session-result-item">
+            <div class="session-result-icon is-runner" aria-hidden="true"><i class="fas fa-medal"></i></div>
+            <div>
+              <span class="session-result-label">Session 4 (2026) Runner-up</span>
+              <div class="session-result-team">Devudu VellamPalli - A</div>
+            </div>
+          </div>
+        </div>
+
+        <article class="card leaderboard-card">
+          <div class="leaderboard-heading">
+            <picture>
+              <source srcset="assets/img/bat.webp" type="image/webp" />
+              <img src="assets/img/bat.png" alt="Cricket Bat" width="600" height="600" loading="lazy" decoding="async" />
+            </picture>
+            <h2>Top Batsmen</h2>
+            <picture class="bat-flip">
+              <source srcset="assets/img/bat.webp" type="image/webp" />
+              <img src="assets/img/bat.png" alt="" aria-hidden="true" width="600" height="600" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+
+          <div class="table-scroll">
+            <table class="stats-table batting-stats">
+              <thead>
+                <tr>
+                  <th scope="col">Player</th>
+                  <th scope="col">Mts</th>
+                  <th scope="col">Runs</th>
+                  <th scope="col">Avg</th>
+                  <th scope="col">SR</th>
+                  <th scope="col">HS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="rank-1">
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill" aria-label="Rank 1">1</span>
+                      <div>
+                        <span class="player-name">Bhaskar Singamsetty</span>
+                        <span class="player-team">VEMBULURU-A(WARRIORS)</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>2</td>
+                  <td class="stat-highlight">116</td>
+                  <td>116.0</td>
+                  <td>241.7</td>
+                  <td>97</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">2</span>
+                      <div>
+                        <span class="player-name">Venkatesh Venky</span>
+                        <span class="player-team">PALUGODU PRO PLAYERS</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>2</td>
+                  <td class="stat-highlight">107</td>
+                  <td>53.5</td>
+                  <td>201.9</td>
+                  <td>58</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">3</span>
+                      <div>
+                        <span class="player-name">Muneendra</span>
+                        <span class="player-team">GULLY CRICKET CLUB (KAMMAP...)</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>3</td>
+                  <td class="stat-highlight">94</td>
+                  <td>47.0</td>
+                  <td>254.1</td>
+                  <td>37</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">4</span>
+                      <div>
+                        <span class="player-name">Pradeep</span>
+                        <span class="player-team">MITTAPALEM HUNTERS</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>3</td>
+                  <td class="stat-highlight">93</td>
+                  <td>46.5</td>
+                  <td>202.2</td>
+                  <td>47</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">5</span>
+                      <div>
+                        <span class="player-name">Anil.p</span>
+                        <span class="player-team">GULLY CRICKET CLUB (KAMMAP...)</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>3</td>
+                  <td class="stat-highlight">89</td>
+                  <td>44.5</td>
+                  <td>178.0</td>
+                  <td>74</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card leaderboard-card">
+          <div class="leaderboard-heading">
+            <i class="fas fa-baseball-ball" aria-hidden="true"></i>
+            <h2>Top Bowlers</h2>
+            <i class="fas fa-baseball-ball" aria-hidden="true"></i>
+          </div>
+
+          <div class="table-scroll">
+            <table class="stats-table bowling-stats">
+              <thead>
+                <tr>
+                  <th scope="col">Player</th>
+                  <th scope="col">Mts</th>
+                  <th scope="col">Wkts</th>
+                  <th scope="col">Runs</th>
+                  <th scope="col">Eco</th>
+                  <th scope="col">Avg</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="rank-1">
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill" aria-label="Rank 1">1</span>
+                      <div>
+                        <span class="player-name">JAGADEESH</span>
+                        <span class="player-team">Kuppayapalem D</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>2</td>
+                  <td class="stat-highlight">7</td>
+                  <td>22</td>
+                  <td>5.5</td>
+                  <td>3.1</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">2</span>
+                      <div>
+                        <span class="player-name">Shiva</span>
+                        <span class="player-team">MP ROCKSTARS-C</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>2</td>
+                  <td class="stat-highlight">6</td>
+                  <td>29</td>
+                  <td>5.8</td>
+                  <td>4.8</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">3</span>
+                      <div>
+                        <span class="player-name">Prathap Narravula</span>
+                        <span class="player-team">GULLY CRICKET CLUB (KAMMAP...)</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>2</td>
+                  <td class="stat-highlight">5</td>
+                  <td>23</td>
+                  <td>5.8</td>
+                  <td>4.6</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">4</span>
+                      <div>
+                        <span class="player-name">Mohan</span>
+                        <span class="player-team">Althurupadu</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>2</td>
+                  <td class="stat-highlight">5</td>
+                  <td>25</td>
+                  <td>6.3</td>
+                  <td>5.0</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="player-cell">
+                      <span class="rank-pill">5</span>
+                      <div>
+                        <span class="player-name">D.srinivas</span>
+                        <span class="player-team">Dakkili Spirit 11s</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>1</td>
+                  <td class="stat-highlight">4</td>
+                  <td>7</td>
+                  <td>3.5</td>
+                  <td>1.8</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <picture>
+              <source srcset="assets/img/dvp.webp" type="image/webp" />
+              <img src="assets/img/dvp.jpg" alt="DVP Cricket Logo" width="1080" height="1079" loading="lazy" decoding="async" />
+            </picture>
+            <h3>DVP Cricket 2027</h3>
+          </div>
+          <p>Celebrating standout batting and bowling performances from every DVP Cricket League session.</p>
+          <div class="social-links">
+            <a href="https://www.youtube.com/@Dvptournament" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+              <i class="fab fa-youtube" aria-hidden="true"></i>
+            </a>
+            <a href="https://wa.me/918247219272" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <p><i class="fas fa-phone-alt" aria-hidden="true"></i> <a href="tel:+916380632525">+91 6380632525 (Organiser)</a></p>
+          <p><i class="fas fa-phone-alt" aria-hidden="true"></i> <a href="tel:+918247219272">+91 8247219272</a></p>
+          <p><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:admin@dvpcricket.com">admin@dvpcricket.com</a></p>
+          <p>
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            <a href="https://maps.app.goo.gl/yvJ8jQS2cjpoDDmS9" target="_blank" rel="noopener noreferrer">DVP Ground, Devudu Vellam Palli</a>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fas fa-chevron-right" aria-hidden="true"></i> Back to Home</a></li>
+            <li><a href="fixtures.html"><i class="fas fa-chevron-right" aria-hidden="true"></i> Match Schedule</a></li>
+            <li><a href="registration.html"><i class="fas fa-chevron-right" aria-hidden="true"></i> Team Registration</a></li>
+            <li><a href="https://cricheroes.com/tournament/1677100/DEVUDU-VELLAMPALLI-T10-CRICKET-TOURNAMENT-SEASON-4" target="_blank" rel="noopener noreferrer"><i class="fas fa-chevron-right" aria-hidden="true"></i> CricHeroes Season 4</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2027 DVP T10 Cricket Tournament. All rights reserved.</p>
+      </div>
     </div>
-    
-    <!-- Add Font Awesome for icons -->
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-    
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Get all session buttons
-            const sessionButtons = document.querySelectorAll('.session-btn');
-            
-            // Add click event listeners to each button
-            sessionButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const sessionNumber = this.getAttribute('data-session');
-                    
-                    // Remove active class from all buttons
-                    sessionButtons.forEach(btn => btn.classList.remove('active'));
-                    // Add active class to clicked button
-                    this.classList.add('active');
-                    
-                    // Hide all session sections
-                    document.querySelectorAll('[id^="batsmen-session-"], [id^="bowlers-session-"]').forEach(section => {
-                        section.style.display = 'none';
-                    });
-                    
-                    // Show the selected session's sections
-                    document.getElementById(`batsmen-session-${sessionNumber}`).style.display = 'block';
-                    document.getElementById(`bowlers-session-${sessionNumber}`).style.display = 'block';
-                });
-            });
-            
-            // Initialize with session 1 visible
-            document.getElementById('batsmen-session-1').style.display = 'block';
-            document.getElementById('bowlers-session-1').style.display = 'block';
-        });
-    </script>
-    
-    <script>
-        // Session management
-        document.addEventListener('DOMContentLoaded', function() {
-            // Handle session button clicks
-            const sessionButtons = document.querySelectorAll('.session-btn');
-            const sessionInfo = document.querySelector('.session-info .current-session');
-            const statsSections = document.querySelectorAll('.stats-section');
-            
-            sessionButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const session = this.getAttribute('data-session');
-                    
-                    // Update active button
-                    sessionButtons.forEach(btn => btn.classList.remove('active'));
-                    this.classList.add('active');
-                    
-                    // Update session info
-                    sessionInfo.textContent = `Session - ${session}`;
-                    
-                    // Show/hide sections
-                    statsSections.forEach(section => {
-                        if (section.id.endsWith(`-${session}`)) {
-                            section.style.display = 'block';
-                            // Trigger animation
-                            section.style.animation = 'fadeIn 0.5s ease-in-out';
-                        } else {
-                            section.style.display = 'none';
-                        }
-                    });
-                });
-            });
-            
-            // Add animation to cards on scroll
-            const cards = document.querySelectorAll('.player-card');
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }
-                });
-            }, { threshold: 0.1 });
-            
-            cards.forEach((card, index) => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(20px)';
-                card.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
-                observer.observe(card);
-            });
-        });
-    </script>
+  </footer>
+
+  <!-- Scroll To Top Button -->
+  <button type="button" class="scroll-top" aria-label="Scroll to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
 </body>
 </html>
